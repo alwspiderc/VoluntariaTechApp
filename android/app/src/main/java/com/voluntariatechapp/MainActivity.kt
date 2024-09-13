@@ -1,4 +1,4 @@
-package com.VoluntariaTechApp
+package com.voluntariatechapp
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

@@ -1,4 +1,4 @@
-package com.VoluntariaTechApp
+package com.voluntariatechapp
 
 import android.app.Application
 import com.facebook.react.PackageList
