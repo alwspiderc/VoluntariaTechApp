@@ -26,7 +26,6 @@
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
-	  <!-- Do not change NSAllowsArbitraryLoads to true, or you will risk app rejection! -->
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
 		<key>NSAllowsLocalNetworking</key>
@@ -34,6 +33,28 @@
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>fonts/Poppins-Black.otf</string> 
+    <string>fonts/Poppins-BlackItalic.otf</string> 
+    <string>fonts/Poppins-Bold.otf</string> 
+    <string>fonts/Poppins-BoldItalic.otf</string> 
+    <string>fonts/Poppins-ExtraBold.otf</string> 
+    <string>fonts/Poppins-ExtraBoldItalic.otf</string> 
+    <string>fonts/Poppins-ExtraLight.otf</string> 
+    <string>fonts/Poppins-ExtraLightItalic.otf</string> 
+    <string>fonts/Poppins-Italic.otf</string> 
+    <string>fonts/Poppins-Light.otf</string> 
+    <string>fonts/Poppins-LightItalic.otf</string> 
+    <string>fonts/Poppins-Medium.otf</string> 
+    <string>fonts/Poppins-MediumItalic.otf</string> 
+    <string>fonts/Poppins-Regular.otf</string> 
+    <string>fonts/Poppins-SemiBold.otf</string> 
+    <string>fonts/Poppins-SemiBoldItalic.otf</string> 
+    <string>fonts/Poppins-Thin.otf</string> 
+    <string>fonts/Poppins-ThinItalic.otf</string>
+
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
