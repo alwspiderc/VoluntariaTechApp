@@ -61,7 +61,7 @@ export const theme = createTheme({
     s16: 16,
   },
   textVariants: {
-    default: {},
+    defaults: {},
   },
 });
 
@@ -75,3 +75,6 @@ export const $shadowProps: ViewStyle = {
     height: -3,
   },
 };
+
+export type Theme = typeof theme;
+export type ThemeColors = keyof Theme['colors'];
