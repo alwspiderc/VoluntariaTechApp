@@ -43,7 +43,7 @@ export function TextInput({
   return (
     <Box {...boxProps}>
       <Pressable onPress={focusInput}>
-        <Text preset="paragraphMedium" marginBottom="s4">
+        <Text preset="paragraphSmall" semiBold marginBottom="s4">
           {label}
         </Text>
         <Box {...$textInputContainer}>
