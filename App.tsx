@@ -1,18 +1,18 @@
 import React from 'react';
-import {SafeAreaView} from 'react-native';
 
 import {ThemeProvider} from '@shopify/restyle';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 
 import {LoginScreen} from '@screens';
 import {theme} from '@theme';
 
 function App(): React.JSX.Element {
   return (
-    <SafeAreaView>
+    <SafeAreaProvider>
       <ThemeProvider theme={theme}>
         <LoginScreen />
       </ThemeProvider>
-    </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
