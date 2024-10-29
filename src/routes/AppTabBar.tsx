@@ -5,17 +5,17 @@ import {BottomTabBarProps} from '@react-navigation/bottom-tabs';
 import {
   Box,
   BoxProps,
-  // Icon,
-  // Text,
-  // TextProps,
+  Icon,
+  Text,
+  TextProps,
   TouchableOpacityBox,
   TouchableOpacityBoxProps,
 } from '@components';
 import {useAppSafeArea} from '@hooks';
 import {$shadowProps} from '@theme';
 
-// import {AppTabBottomTabParamList} from './AppTabNavigator';
-// import {mapScreenToProps} from './mapScreenToProps';
+import {AppTabBottomTabParamList} from './AppTabNavigator';
+import {mapScreenToProps} from './mapScreenToProps';
 
 export function AppTabBar({state, descriptors, navigation}: BottomTabBarProps) {
   const {bottom} = useAppSafeArea();
@@ -24,8 +24,8 @@ export function AppTabBar({state, descriptors, navigation}: BottomTabBarProps) {
       {state.routes.map((route, index) => {
         const {options} = descriptors[route.key];
 
-        // const tabItem =
-        //   mapScreenToProps[route.name as keyof AppTabBottomTabParamList];
+        const tabItem =
+          mapScreenToProps[route.name as keyof AppTabBottomTabParamList];
 
         const isFocused = state.index === index;
 
@@ -58,15 +58,15 @@ export function AppTabBar({state, descriptors, navigation}: BottomTabBarProps) {
             onPress={onPress}
             onLongPress={onLongPress}
             style={{flex: 1}}>
-            {/* <Icon
+            <Icon
               color={isFocused ? 'primary' : 'backgroundContrast'}
-              name={isFocused ? tabItem.icon.focused : tabItem.icon.unfocused}
-            /> */}
-            {/* <Text
+              name={tabItem.icon.focused}
+            />
+            <Text
               {...$label}
               color={isFocused ? 'primary' : 'backgroundContrast'}>
               {tabItem.label}
-            </Text> */}
+            </Text>
           </TouchableOpacityBox>
         );
       })}
@@ -74,11 +74,11 @@ export function AppTabBar({state, descriptors, navigation}: BottomTabBarProps) {
   );
 }
 
-// const $label: TextProps = {
-//   semiBold: true,
-//   mt: 's4',
-//   preset: 'paragraphCaption',
-// };
+const $label: TextProps = {
+  semiBold: true,
+  mt: 's4',
+  preset: 'paragraphCaption',
+};
 
 const $itemWrapper: TouchableOpacityBoxProps = {
   activeOpacity: 1,

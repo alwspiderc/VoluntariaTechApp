@@ -7,7 +7,9 @@ import {ThemeColors} from '@theme';
 import {ArrowLeftIcon} from '../../assets/icons/ArrowLeftIcon';
 import {EyeOffIcon} from '../../assets/icons/EyeOffIcon';
 import {EyeOnIcon} from '../../assets/icons/EyeOnIcon';
-
+import {HomeFill} from '../../assets/icons/HomeFill';
+import {PlusFill} from '../../assets/icons/PlusFill';
+import {ProfileFill} from '../../assets/icons/ProfileFill';
 export interface IconBase {
   size?: number;
   color?: string;
@@ -43,6 +45,9 @@ const iconRegistry = {
   arrowLeft: ArrowLeftIcon,
   eyeOn: EyeOnIcon,
   eyeOff: EyeOffIcon,
+  homeFill: HomeFill,
+  plusFill: PlusFill,
+  profileFill: ProfileFill,
 };
 
 type IconType = typeof iconRegistry;
