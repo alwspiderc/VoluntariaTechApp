@@ -12,9 +12,6 @@ import {AppTabBar} from './AppTabBar';
 
 export type AppTabBottomTabParamList = {
   HomeScreen: undefined;
-  // NewPostScreen: undefined;
-  // FavoriteScreen: undefined;
-  // MyProfileScreen: undefined;
 };
 
 const Tab = createBottomTabNavigator<AppTabBottomTabParamList>();
