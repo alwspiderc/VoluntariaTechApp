@@ -12,14 +12,13 @@ import {
   Screen,
   Text,
 } from '@components';
-// import {AuthScreenProps} from '@routes';
+import {AuthScreenProps} from '@routes';
 
 import {SimpleLogo} from '../../../brand';
 
 import {LoginSchema, loginSchema} from './loginSchema';
 
-export function LoginScreen() {
-  // {navigation}: AuthScreenProps<'LoginScreen'>
+export function LoginScreen({navigation}: AuthScreenProps<'LoginScreen'>) {
   const {control, formState, handleSubmit} = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -34,12 +33,12 @@ export function LoginScreen() {
   }
 
   function navigateToSignUpScreen() {
-    // navigation.navigate('SignUpScreen');
+    navigation.navigate('ChooseAccountTypeScreen');
   }
 
-  // function navigateToForgotPasswordScreen() {
-  //   // navigation.navigate('ForgotPasswordScreen');
-  // }
+  function navigateToForgotPasswordScreen() {
+    navigation.navigate('ForgotPasswordScreen');
+  }
 
   return (
     <Screen scrollable>
@@ -67,14 +66,14 @@ export function LoginScreen() {
         boxProps={{mb: 's20'}}
       />
 
-      {/* <Text
+      <Text
         onPress={navigateToForgotPasswordScreen}
         color="primary"
         preset="paragraphSmall"
         bold
         mt="s10">
         Esqueceu a senha?
-      </Text> */}
+      </Text>
 
       <Button
         disabled={!formState.isValid}

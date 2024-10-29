@@ -4,21 +4,20 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
 // import {IconProps} from '@components';
 import {
-  // ForgotPasswordScreen,
+  ChooseAccountTypeScreen,
+  ForgotPasswordScreen,
   LoginScreen,
-  // SignUpScreen,
-  // SuccessScreen,
+  NGOSignUpScreen,
+  VolunteerSignUpScreen,
 } from '@screens';
 
 export type AuthStackParamList = {
   LoginScreen: undefined;
-  // SignUpScreen: undefined;
-  // SuccessScreen: {
-  //   title: String;
-  //   description: String;
-  //   icon: Pick<IconProps, 'name' | 'color'>;
-  // };
-  // ForgotPasswordScreen: undefined;
+
+  VolunteerSignUpScreen: undefined;
+  NGOSignUpScreen: undefined;
+  ForgotPasswordScreen: undefined;
+  ChooseAccountTypeScreen: undefined;
 };
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
@@ -32,12 +31,19 @@ export function AuthStack() {
       }}
       initialRouteName="LoginScreen">
       <Stack.Screen name="LoginScreen" component={LoginScreen} />
-      {/* <Stack.Screen name="SignUpScreen" component={SignUpScreen} />
-      <Stack.Screen name="SuccessScreen" component={SuccessScreen} />
+      <Stack.Screen
+        name="VolunteerSignUpScreen"
+        component={VolunteerSignUpScreen}
+      />
+      <Stack.Screen name="NGOSignUpScreen" component={NGOSignUpScreen} />
       <Stack.Screen
         name="ForgotPasswordScreen"
         component={ForgotPasswordScreen}
-      /> */}
+      />
+      <Stack.Screen
+        name="ChooseAccountTypeScreen"
+        component={ChooseAccountTypeScreen}
+      />
     </Stack.Navigator>
   );
 }

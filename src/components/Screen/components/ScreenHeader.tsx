@@ -1,6 +1,6 @@
 import React from 'react';
 
-// import {useNavigation} from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 
 import {Box, TouchableOpacityBox, Text, Icon} from '@components';
 
@@ -9,7 +9,7 @@ import {ScreenProps} from '../Screen';
 const ICON_SIZE = 20;
 type Props = Pick<ScreenProps, 'canGoBack' | 'title'>;
 export function ScreenHeader({canGoBack, title}: Props) {
-  // const navigation = useNavigation();
+  const navigation = useNavigation();
   return (
     <Box
       flexDirection="row"
@@ -20,8 +20,7 @@ export function ScreenHeader({canGoBack, title}: Props) {
         <TouchableOpacityBox
           flexDirection="row"
           alignItems="center"
-          // onPress={navigation.goBack}
-        >
+          onPress={navigation.goBack}>
           <Icon size={ICON_SIZE} name="arrowLeft" color="primary" />
           {!title && (
             <Text preset="paragraphMedium" semiBold ml="s8">

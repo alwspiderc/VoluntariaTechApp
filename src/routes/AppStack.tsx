@@ -9,14 +9,14 @@ import {AppTabBottomTabParamList, AppTabNavigator} from './AppTabNavigator';
 
 export type AppStackParamList = {
   AppTabNavigator: NavigatorScreenParams<AppTabBottomTabParamList>;
-  SettingsScreen: undefined;
-  PostCommentScreen: {
-    postId: number;
-    postAuthorId: number;
-  };
-  ProfileScreen: {
-    userId: number;
-  };
+  // SettingsScreen: undefined;
+  // PostCommentScreen: {
+  //   postId: number;
+  //   postAuthorId: number;
+  // };
+  // ProfileScreen: {
+  //   userId: number;
+  // };
 };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
