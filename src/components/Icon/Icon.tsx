@@ -5,6 +5,8 @@ import {useAppTheme} from '@hooks';
 import {ThemeColors} from '@theme';
 
 import {ArrowLeftIcon} from '../../assets/icons/ArrowLeftIcon';
+import {CheckRoundIcon} from '../../assets/icons/CheckRoundIcon';
+import {ErrorRoundIcon} from '../../assets/icons/ErrorRoundIcon';
 import {EyeOffIcon} from '../../assets/icons/EyeOffIcon';
 import {EyeOnIcon} from '../../assets/icons/EyeOnIcon';
 import {HomeFill} from '../../assets/icons/HomeFill';
@@ -43,6 +45,8 @@ export function Icon({
 
 const iconRegistry = {
   arrowLeft: ArrowLeftIcon,
+  checkRound: CheckRoundIcon,
+  errorRound: ErrorRoundIcon,
   eyeOn: EyeOnIcon,
   eyeOff: EyeOffIcon,
   homeFill: HomeFill,

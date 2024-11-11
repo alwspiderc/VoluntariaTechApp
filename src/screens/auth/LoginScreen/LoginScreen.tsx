@@ -2,6 +2,7 @@ import React from 'react';
 import {Alert} from 'react-native';
 
 import {zodResolver} from '@hookform/resolvers/zod';
+import {useToastService} from '@services';
 import {useForm} from 'react-hook-form';
 
 import {
@@ -19,6 +20,8 @@ import {SimpleLogo} from '../../../brand';
 import {LoginSchema, loginSchema} from './loginSchema';
 
 export function LoginScreen({navigation}: AuthScreenProps<'LoginScreen'>) {
+  const {showToast} = useToastService();
+
   const {control, formState, handleSubmit} = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -29,7 +32,10 @@ export function LoginScreen({navigation}: AuthScreenProps<'LoginScreen'>) {
   });
 
   function submitForm({email, password}: LoginSchema) {
-    Alert.alert(`Email: ${email} ${'\n'} Senha: ${password}`);
+    showToast({
+      message: `Email: ${email}, Password: ${password}`,
+      type: 'success',
+    });
   }
 
   function navigateToSignUpScreen() {

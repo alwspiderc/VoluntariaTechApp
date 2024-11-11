@@ -3,8 +3,8 @@ import React from 'react';
 import {ThemeProvider} from '@shopify/restyle';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 
+import {Toast} from '@components';
 import {Router} from '@routes';
-// import {LoginScreen} from '@screens';
 import {theme} from '@theme';
 
 function App(): React.JSX.Element {
@@ -12,6 +12,7 @@ function App(): React.JSX.Element {
     <SafeAreaProvider>
       <ThemeProvider theme={theme}>
         <Router />
+        <Toast />
       </ThemeProvider>
     </SafeAreaProvider>
   );
