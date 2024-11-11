@@ -1,8 +1,8 @@
 export * from './auth/LoginScreen/LoginScreen';
-export * from './auth/VolunteerSignUpScreen/VolunteerSignUpScreen';
-export * from './auth/NGOSignUpScreen/NGOSignUpScreen';
+export * from './auth/SignUpScreen/VolunteerSignUpScreen/VolunteerSignUpScreen';
+export * from './auth/SignUpScreen/NGOSignUpScreen/NGOSignUpScreen';
 export * from './auth/ForgotPasswordScreen/ForgotPasswordScreen';
-export * from './auth/ChooseAccountTypeScreen/ChooseAccountTypeScreen';
+export * from './auth/SignUpScreen/ChooseAccountTypeScreen/ChooseAccountTypeScreen';
 
 export * from './app/HomeScreen/HomeScreen';
 export * from './app/NewProjectScreen/NewProjectScreen';
