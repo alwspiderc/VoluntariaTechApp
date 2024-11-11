@@ -21,10 +21,17 @@ export function VolunteerSignUpScreen({}: AuthScreenProps<'VolunteerSignUpScreen
   const {control, formState, handleSubmit} = useForm<VolunteerSignUpSchema>({
     resolver: zodResolver(volunteerSignUpSchema),
     defaultValues: {
-      username: '',
       fullName: '',
       email: '',
+      cpf: '',
+      skills: '',
+      availability: '',
+      linkImg: '',
+      applications: [],
+      preferences: '',
       password: '',
+      passwordConfirmation: '',
+      userType: 'volunteer',
     },
     mode: 'onChange',
   });
@@ -37,13 +44,6 @@ export function VolunteerSignUpScreen({}: AuthScreenProps<'VolunteerSignUpScreen
       <Text preset="headingLarge" mb="s32">
         Criar uma conta
       </Text>
-      <FormTextInput
-        control={control}
-        name="username"
-        label="Seu username"
-        placeholder="@"
-        boxProps={{mb: 's20'}}
-      />
 
       <FormTextInput
         control={control}
@@ -62,14 +62,65 @@ export function VolunteerSignUpScreen({}: AuthScreenProps<'VolunteerSignUpScreen
         boxProps={{mb: 's20'}}
       />
 
+      <FormTextInput
+        control={control}
+        name="cpf"
+        label="CPF"
+        placeholder="Digite seu CPF"
+        boxProps={{mb: 's20'}}
+      />
+
+      <FormTextInput
+        control={control}
+        name="skills"
+        label="Habilidades"
+        placeholder="Digite suas habilidades"
+        boxProps={{mb: 's20'}}
+      />
+
+      <FormTextInput
+        control={control}
+        name="availability"
+        label="Disponibilidade"
+        placeholder="Digite sua disponibilidade"
+        boxProps={{mb: 's20'}}
+      />
+
+      <FormTextInput
+        control={control}
+        name="linkImg"
+        label="Link da imagem"
+        placeholder="Digite o link da sua imagem"
+        boxProps={{mb: 's20'}}
+      />
+      <FormTextInput
+        control={control}
+        name="applications"
+        label="Aplicações"
+        placeholder="Digite suas aplicações"
+        boxProps={{mb: 's20'}}
+      />
+      <FormTextInput
+        control={control}
+        name="preferences"
+        label="Preferências"
+        placeholder="Digite suas preferências"
+        boxProps={{mb: 's20'}}
+      />
       <FormPasswordInput
         control={control}
         name="password"
         label="Senha"
         placeholder="Digite sua senha"
+        boxProps={{mb: 's20'}}
+      />
+      <FormPasswordInput
+        control={control}
+        name="passwordConfirmation"
+        label="Confirme sua senha"
+        placeholder="Confirme sua senha"
         boxProps={{mb: 's48'}}
       />
-
       <Button
         disabled={!formState.isValid}
         onPress={handleSubmit(submitForm)}
