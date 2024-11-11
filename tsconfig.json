@@ -8,6 +8,10 @@
       "@routes": ["src/routes"],
       "@screens": ["src/screens"],
       "@theme": ["src/theme"],
+      "@domain": ["src/domain"],
+      "@api": ["src/api"],
+      "@types": ["src/types"],
+      "@infra": ["src/infra"],
       "@services": ["src/services"]
     }
   }
