@@ -6,10 +6,16 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
 import {CreateApplicationScreen, ProjectDetailsScreen} from '@screens';
 
-import {AppTabBottomTabParamList, AppTabNavigator} from './AppTabNavigator';
+import {
+  AppTabBottomTabParamList,
+  AppTabBottomTabParamListVolunteer,
+  AppTabNavigator,
+} from './AppTabNavigator';
 
 export type AppStackParamList = {
   AppTabNavigator: NavigatorScreenParams<AppTabBottomTabParamList>;
+  AppTabNavigatorVolunteer: NavigatorScreenParams<AppTabBottomTabParamListVolunteer>;
+
   ProjectDetailsScreen: Project;
   CreateApplicationScreen: undefined;
 };
@@ -25,6 +31,10 @@ export function AppStack() {
       }}
       initialRouteName="AppTabNavigator">
       <Stack.Screen name="AppTabNavigator" component={AppTabNavigator} />
+      <Stack.Screen
+        name="AppTabNavigatorVolunteer"
+        component={AppTabNavigator}
+      />
       <Stack.Screen
         name="ProjectDetailsScreen"
         component={ProjectDetailsScreen}

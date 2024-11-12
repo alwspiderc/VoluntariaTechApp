@@ -3,22 +3,36 @@ import React from 'react';
 import {
   BottomTabBarProps,
   createBottomTabNavigator,
-  // createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
+import {useAuthCredentials} from '@services';
 
-import {HomeScreen, MyProfileScreen, NewProjectScreen} from '@screens';
+import {
+  HomeScreen,
+  MyProfileScreen,
+  MyProjectsScreen,
+  NewProjectScreen,
+} from '@screens';
 
 import {AppTabBar} from './AppTabBar';
+
+export type AppTabBottomTabParamListVolunteer = {
+  HomeScreen: undefined;
+  MyProjectsScreen: undefined;
+  MyProfileScreen: undefined;
+};
 
 export type AppTabBottomTabParamList = {
   HomeScreen: undefined;
   NewProjectScreen: undefined;
   MyProfileScreen: undefined;
 };
-
-const Tab = createBottomTabNavigator<AppTabBottomTabParamList>();
+const Tab = createBottomTabNavigator<
+  AppTabBottomTabParamList & AppTabBottomTabParamListVolunteer
+>();
 
 export function AppTabNavigator() {
+  const {authCredentials} = useAuthCredentials();
+
   function renderTabBar(props: BottomTabBarProps) {
     return <AppTabBar {...props} />;
   }
@@ -30,7 +44,13 @@ export function AppTabNavigator() {
         headerShown: false,
       }}>
       <Tab.Screen name="HomeScreen" component={HomeScreen} />
-      <Tab.Screen name="NewProjectScreen" component={NewProjectScreen} />
+
+      {authCredentials?.userType === 'ong' ? (
+        <Tab.Screen name="NewProjectScreen" component={NewProjectScreen} />
+      ) : (
+        <Tab.Screen name="MyProjectsScreen" component={MyProjectsScreen} />
+      )}
+
       <Tab.Screen name="MyProfileScreen" component={MyProfileScreen} />
     </Tab.Navigator>
   );

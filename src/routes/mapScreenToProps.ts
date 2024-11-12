@@ -1,6 +1,9 @@
 import {IconProps} from '@components';
 
-import {AppTabBottomTabParamList} from './AppTabNavigator';
+import {
+  AppTabBottomTabParamList,
+  AppTabBottomTabParamListVolunteer,
+} from './AppTabNavigator';
 
 export const mapOngScreenToProps: Record<
   keyof AppTabBottomTabParamList,
@@ -33,7 +36,7 @@ export const mapOngScreenToProps: Record<
 };
 
 export const mapVolunterScreenToProps: Record<
-  keyof AppTabBottomTabParamList,
+  keyof AppTabBottomTabParamListVolunteer,
   {
     label: string;
     icon: {
@@ -48,7 +51,7 @@ export const mapVolunterScreenToProps: Record<
     },
   },
 
-  NewProjectScreen: {
+  MyProjectsScreen: {
     label: 'Projetos',
     icon: {
       focused: 'fileFill',

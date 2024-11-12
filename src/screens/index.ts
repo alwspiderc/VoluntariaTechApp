@@ -6,6 +6,7 @@ export * from './auth/SignUpScreen/ChooseAccountTypeScreen/ChooseAccountTypeScre
 
 export * from './app/HomeScreen/HomeScreen';
 export * from './app/NewProjectScreen/NewProjectScreen';
+export * from './app/MyProjectsScreen/MyProjectsScreen';
 export * from './app/MyProfileScreen/MyProfileScreen';
 
 export * from './app/ProjectDetailsScreen/ProjectDetailsScreen';

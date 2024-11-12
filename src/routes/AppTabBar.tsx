@@ -15,7 +15,10 @@ import {
 import {useAppSafeArea} from '@hooks';
 import {$shadowProps} from '@theme';
 
-import {AppTabBottomTabParamList} from './AppTabNavigator';
+import {
+  AppTabBottomTabParamList,
+  AppTabBottomTabParamListVolunteer,
+} from './AppTabNavigator';
 import {
   mapOngScreenToProps,
   mapVolunterScreenToProps,
@@ -33,7 +36,7 @@ export function AppTabBar({state, descriptors, navigation}: BottomTabBarProps) {
           mapOngScreenToProps[route.name as keyof AppTabBottomTabParamList];
         const tabVolunterItem =
           mapVolunterScreenToProps[
-            route.name as keyof AppTabBottomTabParamList
+            route.name as keyof AppTabBottomTabParamListVolunteer
           ];
 
         const tabItem =

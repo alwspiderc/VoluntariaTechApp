@@ -3,7 +3,10 @@ import {CompositeScreenProps} from '@react-navigation/native';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
 
 import {AppStackParamList} from './AppStack';
-import {AppTabBottomTabParamList} from './AppTabNavigator';
+import {
+  AppTabBottomTabParamList,
+  AppTabBottomTabParamListVolunteer,
+} from './AppTabNavigator';
 import {AuthStackParamList} from './AuthStack';
 
 declare global {
@@ -23,4 +26,11 @@ export type AppTabScreenProps<
 > = CompositeScreenProps<
   BottomTabScreenProps<AppTabBottomTabParamList, RouteName>,
   NativeStackScreenProps<AppStackParamList, 'AppTabNavigator'>
+>;
+
+export type AppTabScreenPropsVolunteer<
+  RouteName extends keyof AppTabBottomTabParamListVolunteer,
+> = CompositeScreenProps<
+  BottomTabScreenProps<AppTabBottomTabParamListVolunteer, RouteName>,
+  NativeStackScreenProps<AppStackParamList, 'AppTabNavigatorVolunteer'>
 >;
