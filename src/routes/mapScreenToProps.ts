@@ -2,13 +2,12 @@ import {IconProps} from '@components';
 
 import {AppTabBottomTabParamList} from './AppTabNavigator';
 
-export const mapScreenToProps: Record<
+export const mapOngScreenToProps: Record<
   keyof AppTabBottomTabParamList,
   {
     label: string;
     icon: {
       focused: IconProps['name'];
-      // unfocused: IconProps['name'];
     };
   }
 > = {
@@ -16,7 +15,6 @@ export const mapScreenToProps: Record<
     label: 'Início',
     icon: {
       focused: 'homeFill',
-      // unfocused: 'home',
     },
   },
 
@@ -24,14 +22,42 @@ export const mapScreenToProps: Record<
     label: 'Novo projeto',
     icon: {
       focused: 'plusFill',
-      // unfocused: 'plus',
     },
   },
   MyProfileScreen: {
     label: 'Meu perfil',
     icon: {
       focused: 'profileFill',
-      // unfocused: 'profile',
+    },
+  },
+};
+
+export const mapVolunterScreenToProps: Record<
+  keyof AppTabBottomTabParamList,
+  {
+    label: string;
+    icon: {
+      focused: IconProps['name'];
+    };
+  }
+> = {
+  HomeScreen: {
+    label: 'Início',
+    icon: {
+      focused: 'homeFill',
+    },
+  },
+
+  NewProjectScreen: {
+    label: 'Projetos',
+    icon: {
+      focused: 'fileFill',
+    },
+  },
+  MyProfileScreen: {
+    label: 'Meu perfil',
+    icon: {
+      focused: 'profileFill',
     },
   },
 };

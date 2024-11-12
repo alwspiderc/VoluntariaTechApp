@@ -29,7 +29,7 @@ export function useAuthSignIn(options?: MutationOptions<AuthCredentials>) {
   });
 
   return {
-    // isLoading: mutation.isLoading,
+    isLoading: mutation.isPending,
     signIn: (variables: Variables) => mutation.mutate(variables),
     isSuccess: mutation.isSuccess,
     isError: mutation.isError,

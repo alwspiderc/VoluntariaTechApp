@@ -21,7 +21,7 @@ import {LoginSchema, loginSchema} from './loginSchema';
 
 export function LoginScreen({navigation}: AuthScreenProps<'LoginScreen'>) {
   const {showToast} = useToastService();
-  const {signIn} = useAuthSignIn({
+  const {isLoading, signIn} = useAuthSignIn({
     onError: message => showToast({message, type: 'error'}),
   });
   const {control, formState, handleSubmit} = useForm<LoginSchema>({
@@ -81,6 +81,7 @@ export function LoginScreen({navigation}: AuthScreenProps<'LoginScreen'>) {
       </Text>
 
       <Button
+        loading={isLoading}
         disabled={!formState.isValid}
         onPress={handleSubmit(submitForm)}
         mt="s48"

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import {BottomTabBarProps} from '@react-navigation/bottom-tabs';
+import {useAuthCredentials} from '@services';
 
 import {
   Box,
@@ -15,18 +16,28 @@ import {useAppSafeArea} from '@hooks';
 import {$shadowProps} from '@theme';
 
 import {AppTabBottomTabParamList} from './AppTabNavigator';
-import {mapScreenToProps} from './mapScreenToProps';
+import {
+  mapOngScreenToProps,
+  mapVolunterScreenToProps,
+} from './mapScreenToProps';
 
 export function AppTabBar({state, descriptors, navigation}: BottomTabBarProps) {
   const {bottom} = useAppSafeArea();
+  const {authCredentials} = useAuthCredentials();
   return (
     <Box {...$boxWrapper} style={[{paddingBottom: bottom}, $shadowProps]}>
       {state.routes.map((route, index) => {
         const {options} = descriptors[route.key];
 
-        const tabItem =
-          mapScreenToProps[route.name as keyof AppTabBottomTabParamList];
+        const tabOngItem =
+          mapOngScreenToProps[route.name as keyof AppTabBottomTabParamList];
+        const tabVolunterItem =
+          mapVolunterScreenToProps[
+            route.name as keyof AppTabBottomTabParamList
+          ];
 
+        const tabItem =
+          authCredentials?.userType === 'ong' ? tabOngItem : tabVolunterItem;
         const isFocused = state.index === index;
 
         const onPress = () => {

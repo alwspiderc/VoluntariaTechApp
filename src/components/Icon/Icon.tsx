@@ -9,6 +9,7 @@ import {CheckRoundIcon} from '../../assets/icons/CheckRoundIcon';
 import {ErrorRoundIcon} from '../../assets/icons/ErrorRoundIcon';
 import {EyeOffIcon} from '../../assets/icons/EyeOffIcon';
 import {EyeOnIcon} from '../../assets/icons/EyeOnIcon';
+import {FileFill} from '../../assets/icons/FileFill';
 import {HomeFill} from '../../assets/icons/HomeFill';
 import {PlusFill} from '../../assets/icons/PlusFill';
 import {ProfileFill} from '../../assets/icons/ProfileFill';
@@ -50,6 +51,7 @@ const iconRegistry = {
   errorRound: ErrorRoundIcon,
   eyeOn: EyeOnIcon,
   eyeOff: EyeOffIcon,
+  fileFill: FileFill,
   homeFill: HomeFill,
   plusFill: PlusFill,
   profileFill: ProfileFill,
