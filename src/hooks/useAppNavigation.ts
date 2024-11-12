@@ -23,6 +23,9 @@ export function useAppNavigation() {
     navigation.push('ProjectDetailsScreen', params);
   }
 
+  function toCreateApplicationScreen(): void {
+    navigation.navigate('CreateApplicationScreen');
+  }
   // function toPostDetails(params: Params): void {
   //   navigation.push('PostCommentScreen', {...params, showPost: true});
   // }
@@ -30,6 +33,7 @@ export function useAppNavigation() {
   const navigate = {
     // toProfile,
     toProjectDetails,
+    toCreateApplicationScreen,
     // toPostDetails,
   };
 

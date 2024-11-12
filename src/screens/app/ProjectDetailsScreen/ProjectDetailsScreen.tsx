@@ -1,20 +1,19 @@
 import React from 'react';
 
-import {useToastService} from '@services';
-
 import {Button, Screen, Text} from '@components';
+import {useAppNavigation} from '@hooks';
 import {AppScreenProps} from '@routes';
 
 export function ProjectDetailsScreen({
   route,
 }: AppScreenProps<'ProjectDetailsScreen'>) {
-  const {showToast} = useToastService();
+  const navigate = useAppNavigation();
 
   const title = route.params.title;
   const details = route.params.details;
 
-  function handleApply() {
-    showToast({message: 'Candidatura enviada', type: 'success'});
+  function navigateToCreateApplicationScreen() {
+    navigate.toCreateApplicationScreen();
   }
 
   return (
@@ -24,7 +23,11 @@ export function ProjectDetailsScreen({
       </Text>
       <Text mb="s56">{details}</Text>
 
-      <Button title="Me candidatar" preset="outline" onPress={handleApply} />
+      <Button
+        title="Me candidatar"
+        preset="outline"
+        onPress={navigateToCreateApplicationScreen}
+      />
     </Screen>
   );
 }

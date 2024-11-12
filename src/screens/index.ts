@@ -9,3 +9,4 @@ export * from './app/NewProjectScreen/NewProjectScreen';
 export * from './app/MyProfileScreen/MyProfileScreen';
 
 export * from './app/ProjectDetailsScreen/ProjectDetailsScreen';
+export * from './app/CreateApplicationScreen/CreateApplicationScreen';
