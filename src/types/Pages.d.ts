@@ -9,6 +9,5 @@ export interface MetaDataPage {
 }
 
 export interface Page<Data> {
-  meta: MetaDataPage;
   data: Data[];
 }

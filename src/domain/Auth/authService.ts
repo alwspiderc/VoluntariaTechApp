@@ -17,6 +17,7 @@ async function signIn(
 }
 function removeToken() {
   api.defaults.headers.common.Authorization = null;
+  return Promise.resolve();
 }
 
 export const authService = {

@@ -12,6 +12,7 @@ import {EyeOnIcon} from '../../assets/icons/EyeOnIcon';
 import {HomeFill} from '../../assets/icons/HomeFill';
 import {PlusFill} from '../../assets/icons/PlusFill';
 import {ProfileFill} from '../../assets/icons/ProfileFill';
+import {SearchIcon} from '../../assets/icons/SearchIcon';
 export interface IconBase {
   size?: number;
   color?: string;
@@ -52,6 +53,7 @@ const iconRegistry = {
   homeFill: HomeFill,
   plusFill: PlusFill,
   profileFill: ProfileFill,
+  search: SearchIcon,
 };
 
 type IconType = typeof iconRegistry;

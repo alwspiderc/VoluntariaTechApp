@@ -11,4 +11,5 @@ export * from './Icon/Icon';
 export * from './Separator/Separator';
 export * from './RadioButton';
 export * from './Toast/Toast';
-export * from './InfinityScrollList/InfinityScrollList';
+export * from './ProjectItem/ProjectItem';
+export * from './Image/Image';

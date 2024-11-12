@@ -2,23 +2,15 @@ import React from 'react';
 
 import {ActivityIndicator, Box, Button, Text} from '@components';
 
-export interface EmptyListProps {
+interface Props {
   loading: boolean;
   error: unknown;
   refetch: () => void;
-  emptyMessage?: string;
-  errorMessage?: string;
 }
-export function EmptyList({
-  loading,
-  error,
-  refetch,
-  emptyMessage = 'Não há publicações no seu feed',
-  errorMessage = 'Não foi possível carregar o feed 😢',
-}: EmptyListProps) {
+export function HomeEmpty({loading, error, refetch}: Props) {
   let component = (
     <Text bold preset="paragraphMedium">
-      {emptyMessage}
+      Não há publicações no seu feed
     </Text>
   );
 
@@ -30,7 +22,7 @@ export function EmptyList({
     component = (
       <>
         <Text bold preset="paragraphMedium" mb="s16">
-          {errorMessage}
+          Não foi possível carregar o feed 😢
         </Text>
         <Button title="recarregar" preset="outline" onPress={refetch} />
       </>
