@@ -3,7 +3,7 @@ import React from 'react';
 import {Box, BoxProps, Text} from '@components';
 import {useAppSafeArea} from '@hooks';
 
-export function HomeHeader() {
+export function Header() {
   const {top} = useAppSafeArea();
   return (
     <Box {...$wrapper} style={{paddingTop: top}}>

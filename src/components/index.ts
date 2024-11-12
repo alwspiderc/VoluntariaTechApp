@@ -13,3 +13,4 @@ export * from './RadioButton';
 export * from './Toast/Toast';
 export * from './ProjectItem/ProjectItem';
 export * from './Image/Image';
+export * from './Header/Header';

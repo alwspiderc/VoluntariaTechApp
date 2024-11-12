@@ -3,10 +3,9 @@ import {FlatList, ListRenderItemInfo, StyleProp, ViewStyle} from 'react-native';
 
 import {Project} from '@domain';
 
-import {Box, Icon, ProjectItem, Screen, TextInput} from '@components';
+import {Box, Header, Icon, ProjectItem, Screen, TextInput} from '@components';
 
 import {HomeEmpty} from './components/HomeEmpty';
-import {HomeHeader} from './components/HomeHeader';
 
 const projects = [
   {
@@ -266,7 +265,7 @@ export function HomeScreen() {
         keyExtractor={item => item.id.toString()}
         ListHeaderComponent={
           <Box mb="s40" marginHorizontal="s24">
-            <HomeHeader />
+            <Header />
             <TextInput
               placeholder="Digite sua busca"
               value={search}
