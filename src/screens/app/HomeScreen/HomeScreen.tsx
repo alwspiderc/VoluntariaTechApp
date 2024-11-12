@@ -1,7 +1,8 @@
 import React from 'react';
-import {FlatList} from 'react-native';
 
-import {Screen, Text} from '@components';
+import {QueryKeys} from '@infra';
+
+import {InfinityScrollList, Screen, Text} from '@components';
 
 export function HomeScreen() {
   function renderItem() {
@@ -9,13 +10,12 @@ export function HomeScreen() {
   }
   return (
     <Screen title="Voluntária Tech">
-      <Text preset="headingMedium">Meus projetos</Text>
-
-      <FlatList
-        data={[1, 2, 3, 4, 5]}
+      {/* <InfinityScrollList
+        queryKey={QueryKeys.ProjectList}
+        // getList={() => {}}
         renderItem={renderItem}
-        keyExtractor={item => item.toString()}
-      />
+        flatListProps={{ListHeaderComponent: <HomeScreen />}}
+      /> */}
     </Screen>
   );
 }

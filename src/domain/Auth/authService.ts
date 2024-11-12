@@ -1,3 +1,5 @@
+import {api} from '@api';
+
 import {authAdapter} from './authAdapter';
 import {authApi} from './authApi';
 import {AuthCredentials} from './authTypes';
@@ -13,7 +15,11 @@ async function signIn(
     throw new Error('email ou senha inválido');
   }
 }
+function removeToken() {
+  api.defaults.headers.common.Authorization = null;
+}
 
 export const authService = {
   signIn,
+  removeToken,
 };
