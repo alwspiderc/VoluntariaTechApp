@@ -1,6 +1,7 @@
 export interface Project {
   id: number;
   title: string;
+  details: string;
   type: string;
   date: string;
   imageURL: string;

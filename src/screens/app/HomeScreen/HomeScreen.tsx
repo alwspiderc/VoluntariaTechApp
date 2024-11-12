@@ -12,6 +12,8 @@ const projects = [
   {
     id: 1,
     title: 'Meu primeiro projeto sobre saúde',
+    details:
+      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
@@ -37,6 +39,8 @@ const projects = [
   {
     id: 2,
     title: 'Meu segundo projeto sobre Animais',
+    details:
+      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     type: 'Animais',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
@@ -62,6 +66,8 @@ const projects = [
   {
     id: 3,
     title: 'Meu terceiro projeto sobre Tecnologia',
+    details:
+      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     type: 'Tecnologia',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
@@ -87,6 +93,8 @@ const projects = [
   {
     id: 4,
     title: 'Meu quarto projeto sobre Saúde',
+    details:
+      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
@@ -112,6 +120,8 @@ const projects = [
   {
     id: 5,
     title: 'Meu quinto projeto sobre Saúde',
+    details:
+      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
@@ -137,6 +147,8 @@ const projects = [
   {
     id: 6,
     title: 'Meu sexto projeto sobre Saúde',
+    details:
+      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
@@ -162,6 +174,8 @@ const projects = [
   {
     id: 7,
     title: 'Meu sétimo projeto sobre Saúde',
+    details:
+      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
@@ -187,6 +201,8 @@ const projects = [
   {
     id: 8,
     title: 'Meu sétimo projeto sobre Saúde',
+    details:
+      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
@@ -212,6 +228,8 @@ const projects = [
   {
     id: 9,
     title: 'Meu sétimo projeto sobre Saúde',
+    details:
+      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
