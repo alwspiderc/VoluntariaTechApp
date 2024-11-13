@@ -3,8 +3,10 @@ import React from 'react';
 import {useToastService} from '@services';
 
 import {Button, Screen, Text, TextInput} from '@components';
+import {AppScreenProps} from '@routes';
 
-export function CreateApplicationScreen() {
+export function CreateApplicationScreen({}: AppScreenProps<'CreateApplicationScreen'>) {
+  // const navigate = useNavigation();
   const {showToast} = useToastService();
 
   function handleCreateApplication() {
@@ -17,13 +19,13 @@ export function CreateApplicationScreen() {
         Candidatar-se no projeto
       </Text>
       <TextInput
-        label="Profissão"
-        placeholder="Digite o nome do projeto"
+        label="Disponibilidade"
+        placeholder="Informe sua disponibilidade para o projeto"
         boxProps={{mb: 's20'}}
       />
       <TextInput
         label="Por que você deseja participar?"
-        placeholder="Digite o motivo"
+        placeholder="Digite a sua  motivação para participar do projeto"
         multiline
         numberOfLines={10}
         style={{height: 200}}

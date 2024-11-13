@@ -74,7 +74,7 @@ export function NGOSignUpScreen({}: AuthScreenProps<'NGOSignUpScreen'>) {
         name="password"
         label="Senha"
         placeholder="Digite sua senha"
-        boxProps={{mb: 's48'}}
+        boxProps={{mb: 's20'}}
       />
 
       <FormPasswordInput

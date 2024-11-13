@@ -5,7 +5,7 @@ import {Project} from '@domain';
 import {useAppNavigation} from '@hooks';
 import {$shadowProps} from '@theme';
 
-import {PressableBox} from '../Box/Box';
+import {Box, PressableBox} from '../Box/Box';
 import {Image} from '../Image/Image';
 
 import {ProjectDetailsItem} from './components/ProjectDetailsItem';
@@ -24,12 +24,14 @@ export function ProjectItem({project}: Props) {
     <PressableBox
       onPress={navigateToProjectDetailsScreen}
       backgroundColor="background"
-      paddingHorizontal="s24"
+      paddingLeft="s24"
       marginBottom="s16"
       flexDirection="row"
+      justifyContent="space-between"
       style={$shadowProps}>
       <Image imageURL={project.imageURL} />
       <ProjectDetailsItem project={project} />
+      <Box backgroundColor="redError" width={7} />
     </PressableBox>
   );
 }

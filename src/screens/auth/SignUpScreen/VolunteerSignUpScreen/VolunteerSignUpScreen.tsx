@@ -95,7 +95,7 @@ export function VolunteerSignUpScreen({
         control={control}
         name="skills"
         label="Habilidades"
-        placeholder="Digite suas habilidades"
+        placeholder="Digite suas habilidades com tecnologia"
         boxProps={{mb: 's20'}}
       />
 
@@ -103,21 +103,21 @@ export function VolunteerSignUpScreen({
         control={control}
         name="availability"
         label="Disponibilidade"
-        placeholder="Digite sua disponibilidade"
+        placeholder="Digite sua disponibilidade durante a semana"
         boxProps={{mb: 's20'}}
       />
 
       <FormTextInput
         control={control}
         name="linkImg"
-        label="Link da imagem"
+        label="Link de uma imagem sua"
         placeholder="Digite o link da sua imagem"
         boxProps={{mb: 's20'}}
       />
       <FormTextInput
         control={control}
         name="preferences"
-        label="Preferências"
+        label="Informe sua preferência de projetos que gostaria de participar"
         placeholder="Digite suas preferências"
         boxProps={{mb: 's20'}}
       />
