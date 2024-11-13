@@ -1,6 +1,8 @@
 import React from 'react';
 
+import {useAuthSignUpVolunteer} from '@domain';
 import {zodResolver} from '@hookform/resolvers/zod';
+import {useToastService} from '@services';
 import {useForm} from 'react-hook-form';
 
 import {
@@ -17,28 +19,47 @@ import {
   VolunteerSignUpSchema,
 } from './VolunteerSignUpSchema';
 
-export function VolunteerSignUpScreen({}: AuthScreenProps<'VolunteerSignUpScreen'>) {
+export function VolunteerSignUpScreen({
+  navigation,
+}: AuthScreenProps<'VolunteerSignUpScreen'>) {
+  const {showToast} = useToastService();
+  const {signUp, isLoading} = useAuthSignUpVolunteer({
+    onSuccess: () => {
+      showToast({message: 'Conta criada com sucesso', type: 'success'});
+      navigation.navigate('LoginScreen');
+    },
+    onError: () => {
+      showToast({
+        message:
+          'Erro ao tentar criar conta, verifique que seu CPF já está cadastrado.',
+        type: 'error',
+      });
+      navigation.navigate('LoginScreen');
+    },
+  });
+
   const {control, formState, handleSubmit} = useForm<VolunteerSignUpSchema>({
     resolver: zodResolver(volunteerSignUpSchema),
     defaultValues: {
-      fullName: '',
+      name: '',
       email: '',
       cpf: '',
       skills: '',
       availability: '',
       linkImg: '',
-      applications: [],
+
       preferences: '',
       password: '',
       passwordConfirmation: '',
-      userType: 'volunteer',
+      userType: 'volunter',
     },
     mode: 'onChange',
   });
 
   function submitForm(formValues: VolunteerSignUpSchema) {
-    console.log(formValues);
+    signUp(formValues);
   }
+
   return (
     <Screen canGoBack scrollable>
       <Text preset="headingLarge" mb="s32">
@@ -47,7 +68,7 @@ export function VolunteerSignUpScreen({}: AuthScreenProps<'VolunteerSignUpScreen
 
       <FormTextInput
         control={control}
-        name="fullName"
+        name="name"
         autoCapitalize="words"
         label="Nome completo"
         placeholder="Digite seu nome completo"
@@ -95,13 +116,6 @@ export function VolunteerSignUpScreen({}: AuthScreenProps<'VolunteerSignUpScreen
       />
       <FormTextInput
         control={control}
-        name="applications"
-        label="Aplicações"
-        placeholder="Digite suas aplicações"
-        boxProps={{mb: 's20'}}
-      />
-      <FormTextInput
-        control={control}
         name="preferences"
         label="Preferências"
         placeholder="Digite suas preferências"
@@ -122,6 +136,7 @@ export function VolunteerSignUpScreen({}: AuthScreenProps<'VolunteerSignUpScreen
         boxProps={{mb: 's48'}}
       />
       <Button
+        loading={isLoading}
         disabled={!formState.isValid}
         onPress={handleSubmit(submitForm)}
         title="Criar uma conta"

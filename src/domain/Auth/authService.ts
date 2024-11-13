@@ -2,7 +2,7 @@ import {api} from '@api';
 
 import {authAdapter} from './authAdapter';
 import {authApi} from './authApi';
-import {AuthCredentials} from './authTypes';
+import {AuthCredentials, SignUpVolunteerData} from './authTypes';
 
 async function signIn(
   email: string,
@@ -16,6 +16,10 @@ async function signIn(
     throw new Error('email ou senha inválido');
   }
 }
+async function signUpVolunteer(signUpData: SignUpVolunteerData): Promise<void> {
+  await authApi.signUpVolunteer(signUpData);
+}
+
 function updateToken(token: string) {
   api.defaults.headers.common.Authorization = `Bearer ${token}`;
 }
@@ -27,6 +31,7 @@ function removeToken() {
 
 export const authService = {
   signIn,
+  signUpVolunteer,
   updateToken,
   removeToken,
 };

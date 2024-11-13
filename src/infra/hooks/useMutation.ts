@@ -5,7 +5,7 @@ import {useState} from 'react';
 export interface MutationOptions<TData> {
   onSuccess?: (data: TData) => void;
   onError?: (message: string) => void;
-  errorMessage?: string;
+  message?: string;
 }
 
 /**
@@ -28,7 +28,7 @@ export function useMutation<TVariables, TData>(
       }
     } catch (mutateError) {
       if (options?.onError) {
-        options.onError(options?.errorMessage || '');
+        options.onError(options?.message || '');
       }
       setError(true);
     } finally {
