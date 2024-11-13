@@ -263,6 +263,7 @@ export function HomeScreen() {
         data={projects}
         renderItem={renderItem}
         keyExtractor={item => item.id.toString()}
+        showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <Box mb="s40" marginHorizontal="s24">
             <Header />

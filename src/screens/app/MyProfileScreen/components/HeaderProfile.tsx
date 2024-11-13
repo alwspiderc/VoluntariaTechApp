@@ -1,0 +1,38 @@
+import React from 'react';
+
+import {useNavigation} from '@react-navigation/native';
+
+import {Box, BoxProps, Icon, Image} from '@components';
+
+export function HeaderProfile() {
+  const navigation = useNavigation();
+
+  function navigateToSettingsScreen() {
+    navigation.navigate('SettingsScreen');
+  }
+
+  return (
+    <Box {...$wrapper}>
+      <Box flex={1} alignItems="center">
+        <Image
+          imageURL="https://picsum.photos/200/300"
+          height={64}
+          width={64}
+          borderRadius={50}
+        />
+      </Box>
+      <Icon
+        name="settings"
+        size={24}
+        color="gray1"
+        onPress={navigateToSettingsScreen}
+      />
+    </Box>
+  );
+}
+
+const $wrapper: BoxProps = {
+  flexDirection: 'row',
+  paddingBottom: 's24',
+  paddingHorizontal: 's24',
+};

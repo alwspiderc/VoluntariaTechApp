@@ -4,7 +4,11 @@ import {Project} from '@domain';
 import {NavigatorScreenParams} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
-import {CreateApplicationScreen, ProjectDetailsScreen} from '@screens';
+import {
+  CreateApplicationScreen,
+  ProjectDetailsScreen,
+  SettingsScreen,
+} from '@screens';
 
 import {
   AppTabBottomTabParamList,
@@ -18,6 +22,7 @@ export type AppStackParamList = {
 
   ProjectDetailsScreen: Project;
   CreateApplicationScreen: undefined;
+  SettingsScreen: undefined;
 };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
@@ -43,6 +48,7 @@ export function AppStack() {
         name="CreateApplicationScreen"
         component={CreateApplicationScreen}
       />
+      <Stack.Screen name="SettingsScreen" component={SettingsScreen} />
     </Stack.Navigator>
   );
 }

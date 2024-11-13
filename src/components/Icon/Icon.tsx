@@ -6,6 +6,7 @@ import {ThemeColors} from '@theme';
 
 import {ArrowLeftIcon} from '../../assets/icons/ArrowLeftIcon';
 import {CheckRoundIcon} from '../../assets/icons/CheckRoundIcon';
+import {ChevronRightIcon} from '../../assets/icons/ChevronRightIcon';
 import {ErrorRoundIcon} from '../../assets/icons/ErrorRoundIcon';
 import {EyeOffIcon} from '../../assets/icons/EyeOffIcon';
 import {EyeOnIcon} from '../../assets/icons/EyeOnIcon';
@@ -14,6 +15,7 @@ import {HomeFill} from '../../assets/icons/HomeFill';
 import {PlusFill} from '../../assets/icons/PlusFill';
 import {ProfileFill} from '../../assets/icons/ProfileFill';
 import {SearchIcon} from '../../assets/icons/SearchIcon';
+import {SettingsIcon} from '../../assets/icons/SettingsIcon';
 export interface IconBase {
   size?: number;
   color?: string;
@@ -49,6 +51,7 @@ const iconRegistry = {
   arrowLeft: ArrowLeftIcon,
   checkRound: CheckRoundIcon,
   errorRound: ErrorRoundIcon,
+  chevronRight: ChevronRightIcon,
   eyeOn: EyeOnIcon,
   eyeOff: EyeOffIcon,
   fileFill: FileFill,
@@ -56,6 +59,7 @@ const iconRegistry = {
   plusFill: PlusFill,
   profileFill: ProfileFill,
   search: SearchIcon,
+  settings: SettingsIcon,
 };
 
 type IconType = typeof iconRegistry;

@@ -10,10 +10,12 @@ export function Image({
   imageURL,
   width = 100,
   height = 100,
+  borderRadius = 12,
 }: {
   imageURL: string;
   width?: number;
   height?: number;
+  borderRadius?: number;
 }) {
   return (
     <RNImage
@@ -22,7 +24,7 @@ export function Image({
       style={{
         width,
         height,
-        borderRadius: 12,
+        borderRadius,
       }}
     />
   );

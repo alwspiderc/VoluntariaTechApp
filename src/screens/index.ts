@@ -8,6 +8,7 @@ export * from './app/HomeScreen/HomeScreen';
 export * from './app/NewProjectScreen/NewProjectScreen';
 export * from './app/MyProjectsScreen/MyProjectsScreen';
 export * from './app/MyProfileScreen/MyProfileScreen';
+export * from './app/SettingsScreen/SettingsScreen';
 
 export * from './app/ProjectDetailsScreen/ProjectDetailsScreen';
 export * from './app/CreateApplicationScreen/CreateApplicationScreen';

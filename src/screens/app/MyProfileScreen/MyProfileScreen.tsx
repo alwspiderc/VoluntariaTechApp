@@ -1,20 +1,48 @@
 import React from 'react';
 
-import {useAuthSignOut} from '@domain';
+import {Box, Button, Screen, Text} from '@components';
+import {AppTabScreenProps} from '@routes';
 
-import {Box, Button, Text} from '@components';
+import {HeaderProfile} from './components/HeaderProfile';
 
-export function MyProfileScreen() {
-  const {signOut} = useAuthSignOut();
+export function MyProfileScreen({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  navigation,
+}: AppTabScreenProps<'MyProfileScreen'>) {
+  function navigateToEditProfileScreen() {
+    console.log('navigateToEditProfileScreen');
+  }
+
   return (
-    <Box flex={1} justifyContent="center" alignItems="center">
-      <Text>My Profile Screen</Text>
+    <Screen>
+      <HeaderProfile />
+      <Text preset="headingSmall" textAlign="center">
+        Maria Teresa Costa
+      </Text>
+
+      <Box mt="s40">
+        <Text preset="headingSmall" mb="s10">
+          Sobre
+        </Text>
+        <Text preset="paragraphSmall" textAlign="justify">
+          is simply dummy text of the printing and typesetting industry. Lorem
+          Ipsum has been the industry's standard dummy text ever since the
+          1500s, when an unknown printer took a galley of type and scrambled it
+          to make a type specimen book. It has survived not only five centuries,
+          but also the leap into electronic typesetting, remaining essentially
+          unchanged. It was popularised in the 1960s with the release of
+          Letraset sheets containing Lorem Ipsum passages, and more recently
+          with desktop publishing software like Aldus PageMaker including
+          versions of Lorem Ipsum.
+        </Text>
+      </Box>
+
       <Button
-        mt="s48"
-        // loading={isLoading}
-        title="Sair da conta"
-        onPress={signOut}
+        title="Editar perfil"
+        preset="outline"
+        mt="s24"
+        onPress={navigateToEditProfileScreen}
       />
-    </Box>
+    </Screen>
   );
 }
