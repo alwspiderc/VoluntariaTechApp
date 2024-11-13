@@ -1,16 +1,17 @@
 import React from 'react';
 
+import {useNavigation} from '@react-navigation/native';
+
 import {Box, Button, Screen, Text} from '@components';
 import {AppTabScreenProps} from '@routes';
 
 import {HeaderProfile} from './components/HeaderProfile';
 
-export function MyProfileScreen({
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  navigation,
-}: AppTabScreenProps<'MyProfileScreen'>) {
+export function MyProfileScreen({}: AppTabScreenProps<'MyProfileScreen'>) {
+  const navigation = useNavigation();
+
   function navigateToEditProfileScreen() {
-    console.log('navigateToEditProfileScreen');
+    navigation.navigate('EditProfileScreen');
   }
 
   return (
