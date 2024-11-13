@@ -20,8 +20,8 @@ export function NGOSignUpScreen({}: AuthScreenProps<'NGOSignUpScreen'>) {
     defaultValues: {
       name: '',
       email: '',
-      companyRegistrationNumber: '',
-      purpose: '',
+      cnpj: '',
+      linkImg: '',
       password: '',
       confirmPassword: '',
     },
@@ -55,20 +55,18 @@ export function NGOSignUpScreen({}: AuthScreenProps<'NGOSignUpScreen'>) {
 
       <FormTextInput
         control={control}
-        name="companyRegistrationNumber"
+        name="cnpj"
         label="CNPJ da ONG"
         placeholder="Digite o CNPJ da ONG"
         boxProps={{mb: 's20'}}
       />
-
       <FormTextInput
         control={control}
-        name="purpose"
-        label="Propósito da ONG"
-        placeholder="Digite o propósito da ONG"
+        name="linkImg"
+        label="Link da logo da ONG"
+        placeholder="Cole aqui o link da logo da ONG"
         boxProps={{mb: 's20'}}
       />
-
       <FormPasswordInput
         control={control}
         name="password"

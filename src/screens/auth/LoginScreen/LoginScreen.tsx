@@ -51,10 +51,6 @@ export function LoginScreen({navigation}: AuthScreenProps<'LoginScreen'>) {
         <SimpleLogo width={197.85} />
       </Box>
 
-      <Text marginBottom="s16" preset="headingLarge">
-        Login
-      </Text>
-
       <FormTextInput
         control={control}
         name="email"

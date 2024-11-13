@@ -44,11 +44,8 @@ export function VolunteerSignUpScreen({
       name: '',
       email: '',
       cpf: '',
-      skills: '',
-      availability: '',
       linkImg: '',
-
-      preferences: '',
+      skills: '',
       password: '',
       passwordConfirmation: '',
       userType: 'volunter',
@@ -79,7 +76,7 @@ export function VolunteerSignUpScreen({
         control={control}
         name="email"
         label="E-mail"
-        placeholder="Digite seu e-mail"
+        placeholder="Digite o seu e-mail"
         boxProps={{mb: 's20'}}
       />
 
@@ -87,7 +84,14 @@ export function VolunteerSignUpScreen({
         control={control}
         name="cpf"
         label="CPF"
-        placeholder="Digite seu CPF"
+        placeholder="Digite o seu CPF"
+        boxProps={{mb: 's20'}}
+      />
+      <FormTextInput
+        control={control}
+        name="linkImg"
+        label="Link de uma imagem sua"
+        placeholder="Cole aqui o link da sua imagem"
         boxProps={{mb: 's20'}}
       />
 
@@ -99,28 +103,6 @@ export function VolunteerSignUpScreen({
         boxProps={{mb: 's20'}}
       />
 
-      <FormTextInput
-        control={control}
-        name="availability"
-        label="Disponibilidade"
-        placeholder="Digite sua disponibilidade durante a semana"
-        boxProps={{mb: 's20'}}
-      />
-
-      <FormTextInput
-        control={control}
-        name="linkImg"
-        label="Link de uma imagem sua"
-        placeholder="Digite o link da sua imagem"
-        boxProps={{mb: 's20'}}
-      />
-      <FormTextInput
-        control={control}
-        name="preferences"
-        label="Informe sua preferência de projetos que gostaria de participar"
-        placeholder="Digite suas preferências"
-        boxProps={{mb: 's20'}}
-      />
       <FormPasswordInput
         control={control}
         name="password"
@@ -132,7 +114,7 @@ export function VolunteerSignUpScreen({
         control={control}
         name="passwordConfirmation"
         label="Confirme sua senha"
-        placeholder="Confirme sua senha"
+        placeholder="Digite a senha novamente"
         boxProps={{mb: 's48'}}
       />
       <Button

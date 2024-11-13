@@ -12,8 +12,8 @@ export const ngoSignUpSchema = z.object({
         .join(' ');
     }),
   email: z.string().email('email inválido'),
-  companyRegistrationNumber: z.string().length(14, 'CNPJ inválido'),
-  purpose: z.string().min(10, 'Propósito muito curto'),
+  cnpj: z.string().length(14, 'CNPJ inválido'),
+  linkImg: z.string().url('Link de imagem inválido'),
   password: z.string().min(8, 'Senha deve ter no mínimo 8 caracteres'),
   confirmPassword: z.string(),
 });

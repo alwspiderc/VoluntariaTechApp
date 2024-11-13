@@ -39,7 +39,7 @@ export function ForgotPasswordScreen({
           senha no seu e-mail :)
         </Text>
       </Box>
-      <Box justifyContent="center" flex={1}>
+      <Box justifyContent="center" style={{marginTop: 150}}>
         <FormTextInput
           control={control}
           name="email"

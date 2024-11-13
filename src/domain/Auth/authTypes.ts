@@ -11,9 +11,7 @@ export interface SignUpVolunteerData {
   passwordConfirmation?: string;
 
   skills: string;
-  availability: string;
   linkImg: string;
-  preferences: string;
   userType: string;
 }
 export interface FieldIsAvailableAPI {

@@ -22,9 +22,7 @@ export const volunteerSignUpSchema = z
       .length(14, 'CPF deve ter 14 dígitos')
       .regex(/^\d{3}\.\d{3}\.\d{3}-\d{2}$/, 'CPF inválido'),
     skills: z.string().min(1, 'Deve ter pelo menos uma habilidade'),
-    availability: z.string().min(1, 'Deve ter pelo menos uma disponibilidade'),
     linkImg: z.string().url('URL inválida'),
-    preferences: z.string().min(1, 'Deve ter pelo menos uma preferência'),
     userType: z.enum(['volunter']),
     password: z
       .string()
