@@ -15,6 +15,8 @@ export interface Member {
   imageURL: string;
   status: string;
   skills: string;
+  availability?: string;
+  reason?: string;
 }
 
 export interface MyProject {

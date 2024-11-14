@@ -28,7 +28,13 @@ export type AppStackParamList = {
   SettingsScreen: undefined;
   EditProfileScreen: undefined;
   EditProjectScreen: undefined;
-  ProfileDetailsScreen: undefined;
+  ProfileDetailsScreen: {
+    name: string;
+    imageURL: string;
+    skills: string;
+    availability: string;
+    reason: string;
+  };
 };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();

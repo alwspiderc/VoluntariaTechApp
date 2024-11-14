@@ -48,8 +48,15 @@ export function ProjectDetailsScreen({
     // navigate.toEditProjectScreen();
     navigation.navigate('EditProjectScreen');
   }
-  function navigateToProfileDetailsScreen() {
-    navigation.navigate('ProfileDetailsScreen');
+  function navigateToProfileDetailsScreen(member: Member) {
+    navigation.navigate('ProfileDetailsScreen', {
+      name: member.name,
+      imageURL: member.imageURL,
+      skills: member.skills,
+      availability: 'Segunda pela manhã',
+      reason:
+        'Desejo fazer parte do projeto porque me identifico com o tema e porque quero melhorar minhas habilidades na praticando.',
+    });
     // TODO: navigate to details profile screen
     // navigate.toDetailsProfileScreen();
   }
@@ -68,7 +75,7 @@ export function ProjectDetailsScreen({
     return (
       <Box>
         {authCredentials?.userType === UserTypeEnum.ONG && (
-          <PressableBox onPress={navigateToProfileDetailsScreen}>
+          <PressableBox onPress={() => navigateToProfileDetailsScreen(item)}>
             <Box
               flexDirection="row"
               justifyContent="space-between"
@@ -103,13 +110,13 @@ export function ProjectDetailsScreen({
                     <Button
                       title="Aceitar"
                       backgroundColor="greenSuccess"
-                      onPress={navigateToEditProjectScreen}
+                      // onPress={navigateToEditProjectScreen}
                       height={25}
                     />
                     <Button
                       title="Recusar"
                       backgroundColor="redError"
-                      onPress={navigateToEditProjectScreen}
+                      // onPress={navigateToEditProjectScreen}
                       height={25}
                     />
                   </Box>
