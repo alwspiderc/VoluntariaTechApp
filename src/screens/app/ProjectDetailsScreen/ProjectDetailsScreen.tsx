@@ -3,6 +3,7 @@ import {FlatList, ListRenderItemInfo, StyleProp, ViewStyle} from 'react-native';
 
 import {Member, MyProject, Project} from '@domain';
 import {StatusApplicationEnum, UserTypeEnum} from '@enums';
+import {useNavigation} from '@react-navigation/native';
 import {useAuthCredentials} from '@services';
 
 import {
@@ -28,6 +29,7 @@ export function ProjectDetailsScreen({
 }: {
   route: {params: Project | MyProject};
 }) {
+  const navigation = useNavigation();
   const {top} = useAppSafeArea();
   const {authCredentials} = useAuthCredentials();
   const navigate = useAppNavigation();
@@ -44,6 +46,7 @@ export function ProjectDetailsScreen({
   function navigateToEditProjectScreen() {
     // TODO: navigate to edit project screen
     // navigate.toEditProjectScreen();
+    navigation.navigate('EditProjectScreen');
   }
   function navigateToDetailsProfileScreen() {
     // TODO: navigate to details profile screen

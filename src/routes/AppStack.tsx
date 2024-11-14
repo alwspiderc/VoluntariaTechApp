@@ -7,6 +7,7 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {
   CreateApplicationScreen,
   EditProfileScreen,
+  EditProjectScreen,
   ProjectDetailsScreen,
   SettingsScreen,
 } from '@screens';
@@ -25,6 +26,7 @@ export type AppStackParamList = {
   CreateApplicationScreen: undefined;
   SettingsScreen: undefined;
   EditProfileScreen: undefined;
+  EditProjectScreen: undefined;
 };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
@@ -52,6 +54,7 @@ export function AppStack() {
       />
       <Stack.Screen name="SettingsScreen" component={SettingsScreen} />
       <Stack.Screen name="EditProfileScreen" component={EditProfileScreen} />
+      <Stack.Screen name="EditProjectScreen" component={EditProjectScreen} />
     </Stack.Navigator>
   );
 }
