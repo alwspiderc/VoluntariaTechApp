@@ -48,7 +48,8 @@ export function ProjectDetailsScreen({
     // navigate.toEditProjectScreen();
     navigation.navigate('EditProjectScreen');
   }
-  function navigateToDetailsProfileScreen() {
+  function navigateToProfileDetailsScreen() {
+    navigation.navigate('ProfileDetailsScreen');
     // TODO: navigate to details profile screen
     // navigate.toDetailsProfileScreen();
   }
@@ -67,7 +68,7 @@ export function ProjectDetailsScreen({
     return (
       <Box>
         {authCredentials?.userType === UserTypeEnum.ONG && (
-          <PressableBox onPress={navigateToDetailsProfileScreen}>
+          <PressableBox onPress={navigateToProfileDetailsScreen}>
             <Box
               flexDirection="row"
               justifyContent="space-between"

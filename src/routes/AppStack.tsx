@@ -8,6 +8,7 @@ import {
   CreateApplicationScreen,
   EditProfileScreen,
   EditProjectScreen,
+  ProfileDetailsScreen,
   ProjectDetailsScreen,
   SettingsScreen,
 } from '@screens';
@@ -27,6 +28,7 @@ export type AppStackParamList = {
   SettingsScreen: undefined;
   EditProfileScreen: undefined;
   EditProjectScreen: undefined;
+  ProfileDetailsScreen: undefined;
 };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
@@ -55,6 +57,10 @@ export function AppStack() {
       <Stack.Screen name="SettingsScreen" component={SettingsScreen} />
       <Stack.Screen name="EditProfileScreen" component={EditProfileScreen} />
       <Stack.Screen name="EditProjectScreen" component={EditProjectScreen} />
+      <Stack.Screen
+        name="ProfileDetailsScreen"
+        component={ProfileDetailsScreen}
+      />
     </Stack.Navigator>
   );
 }
