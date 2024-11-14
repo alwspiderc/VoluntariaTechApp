@@ -266,7 +266,7 @@ export function MyProjectsScreen() {
         renderItem={renderItem}
         keyExtractor={item => item.id.toString()}
         ListHeaderComponent={
-          <Box mb="s40" marginHorizontal="s24">
+          <Box marginHorizontal="s24">
             <Header />
           </Box>
         }

@@ -1,15 +1,30 @@
 import React from 'react';
 
+import {zodResolver} from '@hookform/resolvers/zod';
 import {useToastService} from '@services';
+import {useForm} from 'react-hook-form';
 
-import {Button, Screen, Text, TextInput} from '@components';
+import {Button, FormTextInput, Screen, Text} from '@components';
 import {AppScreenProps} from '@routes';
 
+import {
+  createApplicationSchema,
+  CreateApplicationSchema,
+} from './CreateApplicationSchema';
+
 export function CreateApplicationScreen({}: AppScreenProps<'CreateApplicationScreen'>) {
-  // const navigate = useNavigation();
   const {showToast} = useToastService();
 
-  function handleCreateApplication() {
+  const {control, formState, handleSubmit} = useForm<CreateApplicationSchema>({
+    resolver: zodResolver(createApplicationSchema),
+    defaultValues: {
+      availability: '',
+      motivation: '',
+    },
+    mode: 'onChange',
+  });
+
+  function submitForm() {
     showToast({message: 'Candidatura enviada com sucesso', type: 'success'});
   }
 
@@ -18,21 +33,28 @@ export function CreateApplicationScreen({}: AppScreenProps<'CreateApplicationScr
       <Text preset="headingMedium" mb="s16">
         Candidatar-se no projeto
       </Text>
-      <TextInput
+      <FormTextInput
+        control={control}
+        name="availability"
         label="Disponibilidade"
-        placeholder="Informe sua disponibilidade para o projeto"
+        placeholder="Informe sua disponibilidade"
         boxProps={{mb: 's20'}}
       />
-      <TextInput
-        label="Por que você deseja participar?"
-        placeholder="Digite a sua  motivação para participar do projeto"
+      <FormTextInput
+        control={control}
+        name="motivation"
+        label="Por que você deseja participar do projeto?"
+        placeholder="Informe sua disponibilidade"
         multiline
         numberOfLines={10}
         style={{height: 200}}
-        boxProps={{mb: 's20'}}
+        boxProps={{mb: 's40'}}
       />
-
-      <Button title="Enviar candidatura" onPress={handleCreateApplication} />
+      <Button
+        disabled={!formState.isValid}
+        title="Enviar candidatura"
+        onPress={handleSubmit(submitForm)}
+      />
     </Screen>
   );
 }

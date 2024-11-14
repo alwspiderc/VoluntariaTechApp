@@ -14,6 +14,18 @@ export interface SignUpVolunteerData {
   linkImg: string;
   userType: string;
 }
+
+export interface SignUpOngData {
+  email: string;
+  name: string;
+  cnpj: string;
+
+  password: string;
+  passwordConfirmation?: string;
+
+  linkImg: string;
+  userType: string;
+}
 export interface FieldIsAvailableAPI {
   message: string;
   isAvailable: boolean;

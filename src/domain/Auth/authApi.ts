@@ -1,6 +1,10 @@
 import {api} from '@api';
 
-import {AuthCredentialsAPI, SignUpVolunteerData} from './authTypes';
+import {
+  AuthCredentialsAPI,
+  SignUpOngData,
+  SignUpVolunteerData,
+} from './authTypes';
 
 async function signIn(
   email: string,
@@ -17,6 +21,13 @@ async function signUpVolunteer(signUpData: SignUpVolunteerData): Promise<void> {
   const dataToSend = {...signUpData};
   delete dataToSend.passwordConfirmation;
 
+  await api.post('register', dataToSend);
+}
+
+async function signUpOng(signUpData: SignUpOngData): Promise<void> {
+  const dataToSend = {...signUpData};
+  delete dataToSend.passwordConfirmation;
+
   console.log('signUpData', dataToSend);
   await api.post('register', dataToSend);
 }
@@ -24,4 +35,5 @@ async function signUpVolunteer(signUpData: SignUpVolunteerData): Promise<void> {
 export const authApi = {
   signIn,
   signUpVolunteer,
+  signUpOng,
 };

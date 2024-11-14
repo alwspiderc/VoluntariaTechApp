@@ -1,6 +1,8 @@
 import React from 'react';
 
+import {useAuthSignUpOng} from '@domain';
 import {zodResolver} from '@hookform/resolvers/zod';
+import {useToastService} from '@services';
 import {useForm} from 'react-hook-form';
 
 import {
@@ -14,7 +16,24 @@ import {AuthScreenProps} from '@routes';
 
 import {ngoSignUpSchema, NGOSignUpSchema} from './NGOSignUpSchema';
 
-export function NGOSignUpScreen({}: AuthScreenProps<'NGOSignUpScreen'>) {
+export function NGOSignUpScreen({
+  navigation,
+}: AuthScreenProps<'NGOSignUpScreen'>) {
+  const {showToast} = useToastService();
+  const {signUp, isLoading} = useAuthSignUpOng({
+    onSuccess: () => {
+      showToast({message: 'Conta criada com sucesso', type: 'success'});
+      navigation.navigate('LoginScreen');
+    },
+    onError: () => {
+      showToast({
+        message:
+          'Erro ao tentar criar conta, verifique que seu CNPJ já está cadastrado.',
+        type: 'error',
+      });
+      navigation.navigate('LoginScreen');
+    },
+  });
   const {control, formState, handleSubmit} = useForm<NGOSignUpSchema>({
     resolver: zodResolver(ngoSignUpSchema),
     defaultValues: {
@@ -24,12 +43,13 @@ export function NGOSignUpScreen({}: AuthScreenProps<'NGOSignUpScreen'>) {
       linkImg: '',
       password: '',
       confirmPassword: '',
+      userType: 'ong',
     },
     mode: 'onChange',
   });
 
   function submitForm(formValues: NGOSignUpSchema) {
-    console.log(formValues);
+    signUp(formValues);
   }
   return (
     <Screen canGoBack scrollable>
@@ -47,7 +67,6 @@ export function NGOSignUpScreen({}: AuthScreenProps<'NGOSignUpScreen'>) {
       <FormTextInput
         control={control}
         name="email"
-        autoCapitalize="words"
         label="E-mail da ONG"
         placeholder="Digite o e-mail da ONG"
         boxProps={{mb: 's20'}}
@@ -83,6 +102,7 @@ export function NGOSignUpScreen({}: AuthScreenProps<'NGOSignUpScreen'>) {
         boxProps={{mb: 's48'}}
       />
       <Button
+        loading={isLoading}
         disabled={!formState.isValid}
         onPress={handleSubmit(submitForm)}
         title="Criar uma conta"

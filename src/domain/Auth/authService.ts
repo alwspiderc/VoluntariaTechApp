@@ -2,7 +2,7 @@ import {api} from '@api';
 
 import {authAdapter} from './authAdapter';
 import {authApi} from './authApi';
-import {AuthCredentials, SignUpVolunteerData} from './authTypes';
+import {AuthCredentials, SignUpOngData, SignUpVolunteerData} from './authTypes';
 
 async function signIn(
   email: string,
@@ -19,6 +19,9 @@ async function signIn(
 async function signUpVolunteer(signUpData: SignUpVolunteerData): Promise<void> {
   await authApi.signUpVolunteer(signUpData);
 }
+async function signUpOng(signUpData: SignUpOngData): Promise<void> {
+  await authApi.signUpOng(signUpData);
+}
 
 function updateToken(token: string) {
   api.defaults.headers.common.Authorization = `Bearer ${token}`;
@@ -32,6 +35,7 @@ function removeToken() {
 export const authService = {
   signIn,
   signUpVolunteer,
+  signUpOng,
   updateToken,
   removeToken,
 };
