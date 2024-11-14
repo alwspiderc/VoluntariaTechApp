@@ -19,9 +19,9 @@ const items: Option[] = [
 export function ChooseAccountTypeScreen({
   navigation,
 }: AuthScreenProps<'ChooseAccountTypeScreen'>) {
-  const [selectedItem, setSelectedItem] = React.useState<Option | undefined>(
-    undefined,
-  );
+  const [selectedItem, setSelectedItem] = React.useState<Option | undefined>({
+    label: 'ONG',
+  });
 
   function handleSelectItem(item: Option) {
     setSelectedItem(item);
