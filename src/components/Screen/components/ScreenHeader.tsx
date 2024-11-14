@@ -7,13 +7,14 @@ import {Box, TouchableOpacityBox, Text, Icon} from '@components';
 import {ScreenProps} from '../Screen';
 
 const ICON_SIZE = 20;
-type Props = Pick<ScreenProps, 'canGoBack' | 'title'>;
-export function ScreenHeader({canGoBack, title}: Props) {
+type Props = Pick<ScreenProps, 'canGoBack' | 'title' | 'leftCanGoBack'>;
+export function ScreenHeader({canGoBack, title, leftCanGoBack}: Props) {
   const navigation = useNavigation();
   return (
     <Box
       flexDirection="row"
       mb="s24"
+      ml={leftCanGoBack ? 's24' : 's0'}
       alignItems="center"
       justifyContent="space-between">
       {canGoBack && (

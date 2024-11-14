@@ -42,6 +42,7 @@ export const theme = createTheme({
   },
 
   spacing: {
+    s0: 0,
     s4: 4,
     s8: 8,
     s10: 10,
@@ -54,6 +55,7 @@ export const theme = createTheme({
     s40: 40,
     s48: 48,
     s56: 56,
+    s60: 60,
   },
   borderRadii: {
     s8: 8,
@@ -66,13 +68,13 @@ export const theme = createTheme({
 });
 
 export const $shadowProps: ViewStyle = {
-  elevation: 10,
+  elevation: 2,
   shadowColor: '#000',
-  shadowOpacity: 0.05,
+  shadowOpacity: 0.2,
   shadowRadius: 12,
   shadowOffset: {
-    width: 0,
-    height: -3,
+    width: 5,
+    height: 5,
   },
 };
 
