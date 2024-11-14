@@ -16,8 +16,8 @@ export function HeaderProfile() {
       <Box flex={1} alignItems="center">
         <Image
           imageURL="https://picsum.photos/200/300"
-          height={64}
-          width={64}
+          height={100}
+          width={100}
           borderRadius={50}
         />
       </Box>

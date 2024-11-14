@@ -1,6 +1,6 @@
 import React from 'react';
 
-import {Project} from '@domain';
+import {MyProject, Project} from '@domain';
 
 import {useAppNavigation} from '@hooks';
 import {$shadowProps} from '@theme';
@@ -10,8 +10,13 @@ import {Image} from '../Image/Image';
 
 import {ProjectDetailsItem} from './components/ProjectDetailsItem';
 
+const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
+  APROVADA: 'success',
+  RECUSADA: 'error',
+  AGUARDANDO: 'carrotSecondary',
+};
 interface Props {
-  project: Project;
+  project: Project | MyProject;
 }
 export function ProjectItem({project}: Props) {
   const navigate = useAppNavigation();
@@ -27,11 +32,17 @@ export function ProjectItem({project}: Props) {
       paddingLeft="s24"
       marginBottom="s16"
       flexDirection="row"
+      paddingVertical="s10"
       justifyContent="space-between"
       style={$shadowProps}>
       <Image imageURL={project.imageURL} />
       <ProjectDetailsItem project={project} />
-      <Box backgroundColor="redError" width={7} />
+      <Box
+        backgroundColor={
+          'status' in project ? colorStatus[project.status] : undefined
+        }
+        width={7}
+      />
     </PressableBox>
   );
 }

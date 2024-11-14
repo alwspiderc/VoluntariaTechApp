@@ -1,7 +1,8 @@
 import React from 'react';
-import {FlatList, StyleProp, ViewStyle} from 'react-native';
+import {FlatList, ListRenderItemInfo, StyleProp, ViewStyle} from 'react-native';
 
-import {UserTypeEnum} from '@enums';
+import {Member, MyProject, Project} from '@domain';
+import {StatusApplicationEnum, UserTypeEnum} from '@enums';
 import {useAuthCredentials} from '@services';
 
 import {
@@ -14,18 +15,28 @@ import {
   Text,
 } from '@components';
 import {useAppNavigation, useAppSafeArea} from '@hooks';
-import {AppScreenProps} from '@routes';
 import {$shadowProps} from '@theme';
+
+const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
+  APROVADA: 'success',
+  RECUSADA: 'error',
+  AGUARDANDO: 'carrotSecondary',
+};
 
 export function ProjectDetailsScreen({
   route,
-}: AppScreenProps<'ProjectDetailsScreen'>) {
+}: {
+  route: {params: Project | MyProject};
+}) {
   const {top} = useAppSafeArea();
   const {authCredentials} = useAuthCredentials();
   const navigate = useAppNavigation();
 
   const title = route.params.title;
   const details = route.params.details;
+  const members = 'members' in route.params ? route.params.members : [];
+
+  const status = 'status' in route.params ? route.params.status : undefined;
 
   function navigateToCreateApplicationScreen() {
     navigate.toCreateApplicationScreen();
@@ -38,89 +49,73 @@ export function ProjectDetailsScreen({
     // TODO: navigate to details profile screen
     // navigate.toDetailsProfileScreen();
   }
+  function handleGoLinkCommunity() {
+    // TODO: handle go link community
+  }
 
   const $screen: StyleProp<ViewStyle> = {
     paddingTop: top,
     paddingBottom: 0,
     paddingHorizontal: 0,
+    flex: 1,
   };
 
-  function renderItem({item}: {item: string}) {
+  function renderItem({item}: ListRenderItemInfo<Member>) {
     return (
       <Box>
-        {authCredentials?.userType === UserTypeEnum.VOLUNTARY && (
-          <Box marginHorizontal="s24" pb="s40">
-            <Button
-              title="Me candidatar"
-              preset="outline"
-              onPress={navigateToCreateApplicationScreen}
-            />
-          </Box>
-        )}
-
         {authCredentials?.userType === UserTypeEnum.ONG && (
-          <Box>
-            <Box marginHorizontal="s24" pb="s40">
-              <Button
-                title="Editar"
-                onPress={navigateToEditProjectScreen}
-                mb="s16"
-              />
-              <Button
-                title="Link da comunidade"
-                preset="outline"
-                // onPress={navigateToEditProjectScreen}
-              />
-            </Box>
-            <Box mt="s16">
-              <Text preset="headingMedium" mb="s16" marginHorizontal="s24">
-                Candidatos
-              </Text>
-
-              <PressableBox onPress={navigateToDetailsProfileScreen}>
-                <Box
-                  flexDirection="row"
-                  justifyContent="space-between"
-                  style={$shadowProps}
-                  bg="background"
-                  paddingHorizontal="s24">
-                  <Image imageURL={item} />
-                  <Box flex={1} ml="s10" mt="s10">
-                    <Box>
-                      <Text bold preset="paragraphSmall">
-                        Mario Bentido
-                      </Text>
-                      <Box flexDirection="row">
-                        <Text bold preset="paragraphSmall">
-                          Cargo:{' '}
-                        </Text>
-                        <Text color="primary" preset="paragraphSmall">
-                          Front-end
-                        </Text>
-                      </Box>
-                    </Box>
-                    <Box flexDirection="row" gap="s10" mt="s16">
-                      <Button
-                        title="Aceitar"
-                        backgroundColor="greenSuccess"
-                        onPress={navigateToEditProjectScreen}
-                        height={25}
-                      />
-                      <Button
-                        title="Recusar"
-                        backgroundColor="redError"
-                        onPress={navigateToEditProjectScreen}
-                        height={25}
-                      />
-                    </Box>
+          <PressableBox onPress={navigateToDetailsProfileScreen}>
+            <Box
+              flexDirection="row"
+              justifyContent="space-between"
+              style={$shadowProps}
+              bg="background"
+              marginBottom="s16"
+              paddingVertical="s10"
+              paddingHorizontal="s24">
+              <Image imageURL={item.imageURL} />
+              <Box flex={1} ml="s10" mt="s10">
+                <Box>
+                  <Text bold preset="paragraphSmall">
+                    {item.name}
+                  </Text>
+                  <Box flexDirection="row">
+                    <Text bold preset="paragraphSmall">
+                      Cargo:{' '}
+                    </Text>
+                    <Text color="primary" preset="paragraphSmall">
+                      {item.skills}
+                    </Text>
                   </Box>
-                  <Box justifyContent="center">
-                    <Icon name="chevronRight" />
-                  </Box>
+                  <Text
+                    preset="paragraphSmall"
+                    color={colorStatus[item.status]}>
+                    {item.status}
+                  </Text>
                 </Box>
-              </PressableBox>
+
+                {item.status === StatusApplicationEnum.WAITING && (
+                  <Box flexDirection="row" gap="s10" mt="s16">
+                    <Button
+                      title="Aceitar"
+                      backgroundColor="greenSuccess"
+                      onPress={navigateToEditProjectScreen}
+                      height={25}
+                    />
+                    <Button
+                      title="Recusar"
+                      backgroundColor="redError"
+                      onPress={navigateToEditProjectScreen}
+                      height={25}
+                    />
+                  </Box>
+                )}
+              </Box>
+              <Box justifyContent="center">
+                <Icon name="chevronRight" />
+              </Box>
             </Box>
-          </Box>
+          </PressableBox>
         )}
       </Box>
     );
@@ -129,19 +124,79 @@ export function ProjectDetailsScreen({
   return (
     <Screen canGoBack style={$screen} leftCanGoBack>
       <FlatList
-        data={['https://picsum.photos/200/300']}
+        data={members}
         renderItem={renderItem}
-        keyExtractor={item => item}
+        keyExtractor={item => item.id.toString()}
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         ListHeaderComponent={
-          <Box marginHorizontal="s24">
-            <Text preset="headingMedium" mb="s16">
-              {title}
-            </Text>
-            <Text mb="s56" textAlign="justify">
-              {details}
-            </Text>
+          <Box>
+            <Box marginHorizontal="s24">
+              <Text preset="headingMedium" mb="s16">
+                {title}
+              </Text>
+              <Text mb="s56" textAlign="justify">
+                {details}
+              </Text>
+            </Box>
+
+            {authCredentials?.userType === UserTypeEnum.VOLUNTARY && (
+              <>
+                {status ? (
+                  <>
+                    {status === StatusApplicationEnum.APPROVED && (
+                      <Box pb="s40" paddingHorizontal="s24">
+                        <Button
+                          title="Link da comunidade"
+                          preset="outline"
+                          onPress={handleGoLinkCommunity}
+                        />
+                      </Box>
+                    )}
+
+                    <Box
+                      width={'100%'}
+                      height={70}
+                      bg={colorStatus[status]}
+                      justifyContent="center"
+                      alignItems="center"
+                      mt={
+                        status === StatusApplicationEnum.APPROVED ? 's0' : 's60'
+                      }>
+                      <Text preset="headingMedium">{status}</Text>
+                    </Box>
+                  </>
+                ) : (
+                  <Box pb="s40" marginHorizontal="s24">
+                    <Button
+                      title="Me candidatar"
+                      preset="outline"
+                      onPress={navigateToCreateApplicationScreen}
+                    />
+                  </Box>
+                )}
+              </>
+            )}
+
+            {authCredentials?.userType === UserTypeEnum.ONG && (
+              <Box paddingHorizontal="s24">
+                <Box pb="s40">
+                  <Button
+                    title="Editar"
+                    onPress={navigateToEditProjectScreen}
+                    mb="s16"
+                  />
+                  <Button
+                    title="Link da comunidade"
+                    preset="outline"
+                    onPress={handleGoLinkCommunity}
+                  />
+                </Box>
+                <Text preset="headingMedium" mb="s16">
+                  Candidatos
+                </Text>
+              </Box>
+            )}
           </Box>
         }
       />

@@ -1,7 +1,7 @@
 import React from 'react';
 import {FlatList, ListRenderItemInfo, StyleProp, ViewStyle} from 'react-native';
 
-import {Project} from '@domain';
+import {MyProject} from '@domain';
 
 import {Box, Header, ProjectItem, Screen} from '@components';
 
@@ -17,237 +17,300 @@ const projects = [
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
+    status: 'AGUARDANDO',
     members: [
       {
         id: 1,
         name: 'João',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'AGUARDANDO',
+        skills: 'Desenvolvedor',
       },
       {
         id: 2,
         name: 'Maria',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'APROVADA',
+        skills: 'Desenvolvedor',
       },
       {
         id: 3,
         name: 'José',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'RECUSADA',
+        skills: 'Desenvolvedor',
       },
     ],
     numberMembers: 6,
   },
   {
     id: 2,
-    title: 'Meu segundo projeto sobre Animais',
+    title: 'Meu segundo projeto sobre saúde',
     details:
-      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-    type: 'Animais',
+      'is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry',
+    type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
+    status: 'APROVADA',
     members: [
       {
         id: 1,
         name: 'João',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'AGUARDANDO',
+        skills: 'Desenvolvedor',
       },
       {
         id: 2,
         name: 'Maria',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'APROVADA',
+        skills: 'Desenvolvedor',
       },
       {
         id: 3,
         name: 'José',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'RECUSADA',
+        skills: 'Desenvolvedor',
       },
     ],
     numberMembers: 6,
   },
   {
     id: 3,
-    title: 'Meu terceiro projeto sobre Tecnologia',
+    title: 'Meu terceiro projeto sobre saúde',
     details:
-      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-    type: 'Tecnologia',
+      'is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry',
+    type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
+    status: 'RECUSADA',
     members: [
       {
         id: 1,
         name: 'João',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'AGUARDANDO',
+        skills: 'Desenvolvedor',
       },
       {
         id: 2,
         name: 'Maria',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'APROVADA',
+        skills: 'Desenvolvedor',
       },
       {
         id: 3,
         name: 'José',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'RECUSADA',
+        skills: 'Desenvolvedor',
       },
     ],
     numberMembers: 6,
   },
   {
     id: 4,
-    title: 'Meu quarto projeto sobre Saúde',
+    title: 'Meu quarto projeto sobre saúde',
     details:
-      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      'is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry',
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
+    status: 'AGUARDANDO',
     members: [
       {
         id: 1,
         name: 'João',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'AGUARDANDO',
+        skills: 'Desenvolvedor',
       },
       {
         id: 2,
         name: 'Maria',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'APROVADA',
+        skills: 'Desenvolvedor',
       },
       {
         id: 3,
         name: 'José',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'RECUSADA',
+        skills: 'Desenvolvedor',
       },
     ],
     numberMembers: 6,
   },
   {
     id: 5,
-    title: 'Meu quinto projeto sobre Saúde',
+    title: 'Meu quarto projeto sobre saúde',
     details:
-      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      'is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry',
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
+    status: 'APROVADA',
     members: [
       {
         id: 1,
         name: 'João',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'AGUARDANDO',
+        skills: 'Desenvolvedor',
       },
       {
         id: 2,
         name: 'Maria',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'APROVADA',
+        skills: 'Desenvolvedor',
       },
       {
         id: 3,
         name: 'José',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'RECUSADA',
+        skills: 'Desenvolvedor',
       },
     ],
     numberMembers: 6,
   },
   {
     id: 6,
-    title: 'Meu sexto projeto sobre Saúde',
+    title: 'Meu quarto projeto sobre saúde',
     details:
-      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      'is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry',
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
+    status: 'RECUSADA',
     members: [
       {
         id: 1,
         name: 'João',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'AGUARDANDO',
+        skills: 'Desenvolvedor',
       },
       {
         id: 2,
         name: 'Maria',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'APROVADA',
+        skills: 'Desenvolvedor',
       },
       {
         id: 3,
         name: 'José',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'RECUSADA',
+        skills: 'Desenvolvedor',
       },
     ],
     numberMembers: 6,
   },
   {
     id: 7,
-    title: 'Meu sétimo projeto sobre Saúde',
+    title: 'Meu quarto projeto sobre saúde',
     details:
-      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      'is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry',
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
+    status: 'AGUARDANDO',
     members: [
       {
         id: 1,
         name: 'João',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'AGUARDANDO',
+        skills: 'Desenvolvedor',
       },
       {
         id: 2,
         name: 'Maria',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'APROVADA',
+        skills: 'Desenvolvedor',
       },
       {
         id: 3,
         name: 'José',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'RECUSADA',
+        skills: 'Desenvolvedor',
       },
     ],
     numberMembers: 6,
   },
   {
     id: 8,
-    title: 'Meu sétimo projeto sobre Saúde',
+    title: 'Meu quarto projeto sobre saúde',
     details:
-      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      'is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry',
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
+    status: 'APROVADA',
     members: [
       {
         id: 1,
         name: 'João',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'AGUARDANDO',
+        skills: 'Desenvolvedor',
       },
       {
         id: 2,
         name: 'Maria',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'APROVADA',
+        skills: 'Desenvolvedor',
       },
       {
         id: 3,
         name: 'José',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'RECUSADA',
+        skills: 'Desenvolvedor',
       },
     ],
     numberMembers: 6,
   },
   {
     id: 9,
-    title: 'Meu sétimo projeto sobre Saúde',
+    title: 'Meu quarto projeto sobre saúde',
     details:
-      "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      'is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry',
     type: 'Saúde',
     date: '9 Setemb, 2024',
     imageURL: 'https://picsum.photos/200/300',
+    status: 'RECUSADA',
     members: [
       {
         id: 1,
         name: 'João',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'AGUARDANDO',
+        skills: 'Desenvolvedor',
       },
       {
         id: 2,
         name: 'Maria',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'APROVADA',
+        skills: 'Desenvolvedor',
       },
       {
         id: 3,
         name: 'José',
         imageURL: 'https://picsum.photos/200/300',
+        status: 'RECUSADA',
+        skills: 'Desenvolvedor',
       },
     ],
     numberMembers: 6,
@@ -255,7 +318,7 @@ const projects = [
 ];
 
 export function MyProjectsScreen() {
-  function renderItem({item}: ListRenderItemInfo<Project>) {
+  function renderItem({item}: ListRenderItemInfo<MyProject>) {
     return <ProjectItem project={item} />;
   }
 

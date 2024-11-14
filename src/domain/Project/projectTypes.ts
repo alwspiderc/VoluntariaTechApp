@@ -13,4 +13,17 @@ export interface Member {
   id: number;
   name: string;
   imageURL: string;
+  status: string;
+  skills: string;
+}
+
+export interface MyProject {
+  id: number;
+  title: string;
+  details: string;
+  type: string;
+  date: string;
+  imageURL: string;
+  status: string;
+  numberMembers: number;
 }

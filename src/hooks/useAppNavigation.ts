@@ -18,7 +18,7 @@ export function useAppNavigation() {
   //   }
   // }
 
-  type Params = Omit<AppStackParamList['ProjectDetailsScreen'], 'showPost'>;
+  type Params = AppStackParamList['ProjectDetailsScreen'];
   function toProjectDetails(params: Params): void {
     navigation.push('ProjectDetailsScreen', params);
   }
