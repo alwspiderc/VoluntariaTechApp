@@ -1,3 +1,4 @@
+import {UserTypeEnum} from '@enums';
 import {z} from 'zod';
 
 export const volunteerSignUpSchema = z
@@ -23,7 +24,7 @@ export const volunteerSignUpSchema = z
       .regex(/^\d{3}\.\d{3}\.\d{3}-\d{2}$/, 'CPF inválido'),
     skills: z.string().min(1, 'Deve ter pelo menos uma habilidade'),
     linkImg: z.string().url('URL inválida'),
-    userType: z.enum(['volunter']),
+    userType: z.enum([UserTypeEnum.VOLUNTARY]),
     password: z
       .string()
       .min(6, 'Senha deve ter no mínimo 8 caracteres')

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import {useAuthSignUpVolunteer} from '@domain';
+import {UserTypeEnum} from '@enums';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useToastService} from '@services';
 import {useForm} from 'react-hook-form';
@@ -48,7 +49,7 @@ export function VolunteerSignUpScreen({
       skills: '',
       password: '',
       passwordConfirmation: '',
-      userType: 'volunter',
+      userType: UserTypeEnum.VOLUNTARY,
     },
     mode: 'onChange',
   });

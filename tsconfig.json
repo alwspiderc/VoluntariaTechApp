@@ -12,7 +12,8 @@
       "@api": ["src/api"],
       "@types": ["src/types"],
       "@infra": ["src/infra"],
-      "@services": ["src/services"]
+      "@services": ["src/services"],
+      "@enums": ["src/enums"]
     }
   }
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import {useAuthSignUpOng} from '@domain';
+import {UserTypeEnum} from '@enums';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useToastService} from '@services';
 import {useForm} from 'react-hook-form';
@@ -43,7 +44,7 @@ export function NGOSignUpScreen({
       linkImg: '',
       password: '',
       confirmPassword: '',
-      userType: 'ong',
+      userType: UserTypeEnum.ONG,
     },
     mode: 'onChange',
   });
