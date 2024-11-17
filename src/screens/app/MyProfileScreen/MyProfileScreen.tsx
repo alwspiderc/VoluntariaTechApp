@@ -1,8 +1,8 @@
-import React from 'react';
+import React, {useCallback} from 'react';
 
 import {useUserOngGetById, useUserVolunteerGetById} from '@domain';
 import {UserTypeEnum} from '@enums';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {useAuthCredentials} from '@services';
 
 import {Box, Button, Screen, Text} from '@components';
@@ -12,16 +12,27 @@ import {HeaderProfile} from './components/HeaderProfile';
 
 export function MyProfileScreen({}: AppTabScreenProps<'MyProfileScreen'>) {
   const {id, authCredentials} = useAuthCredentials();
-  const {user: volunteer} = useUserVolunteerGetById(id);
-  const {user: ong} = useUserOngGetById(id);
+  const {user: volunteer, refetch: refetchVolunteer} =
+    useUserVolunteerGetById(id);
+  const {user: ong, refetch: refetchOng} = useUserOngGetById(id);
 
   const user =
     authCredentials?.userType === UserTypeEnum.VOLUNTARY ? volunteer : ong;
 
   const navigation = useNavigation();
 
+  useFocusEffect(
+    useCallback(() => {
+      if (authCredentials?.userType === UserTypeEnum.VOLUNTARY) {
+        refetchVolunteer();
+      } else {
+        refetchOng();
+      }
+    }, [authCredentials?.userType, refetchVolunteer, refetchOng]),
+  );
+
   function navigateToEditProfileScreen() {
-    navigation.navigate('EditProfileScreen');
+    navigation.navigate('EditProfileScreen', {user});
   }
 
   return (

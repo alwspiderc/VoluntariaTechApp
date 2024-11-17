@@ -1,7 +1,7 @@
 export interface AuthCredentials {
   token: string;
   userType: string;
-  id?: string;
+  id: string;
 }
 export interface SignUpVolunteerData {
   email: string;
@@ -35,5 +35,5 @@ export interface FieldIsAvailableAPI {
 export interface AuthCredentialsAPI {
   token: string;
   userType: string;
-  id?: string;
+  id: string;
 }

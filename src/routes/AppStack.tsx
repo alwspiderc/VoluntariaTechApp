@@ -1,6 +1,6 @@
 import React from 'react';
 
-import {MyProject, Project} from '@domain';
+import {MyProject, Project, UserOng, UserVolunteer} from '@domain';
 import {NavigatorScreenParams} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
@@ -26,7 +26,9 @@ export type AppStackParamList = {
   ProjectDetailsScreen: Project | MyProject;
   CreateApplicationScreen: undefined;
   SettingsScreen: undefined;
-  EditProfileScreen: undefined;
+  EditProfileScreen: {
+    user: UserOng | UserVolunteer | undefined;
+  };
   EditProjectScreen: undefined;
   ProfileDetailsScreen: {
     name: string;

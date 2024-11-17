@@ -1,14 +1,13 @@
 import {userOngAdapter} from './userOngAdapter';
 import {userOngApi} from './userOngApi';
-import {UserOng} from './userOngTypes';
+import {UpdateUserOngParams, UserOng} from './userOngTypes';
 
 async function getById(id: String): Promise<UserOng> {
   const userOngAPI = await userOngApi.getById(id);
   return userOngAdapter.toUserOng(userOngAPI);
 }
-async function update(id: string, data: any): Promise<UserOng> {
-  const userOngAPI = await userOngApi.update(id, data);
-  return userOngAdapter.toUserOng(userOngAPI);
+async function update(id: String, data: UpdateUserOngParams) {
+  userOngApi.update(id, data);
 }
 
 export const userOngService = {
