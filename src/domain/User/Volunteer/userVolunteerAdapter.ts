@@ -2,7 +2,7 @@ import {UserVolunteer, UserVolunteerAPI} from './userVolunteerTypes';
 
 function toUserVolunteer(user: UserVolunteerAPI): UserVolunteer {
   return {
-    id: user.id,
+    id: user._id,
     name: user.name,
     cpf: user.cpf,
     skills: user.skills,
@@ -16,7 +16,6 @@ function toUserVolunteer(user: UserVolunteerAPI): UserVolunteer {
     },
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
-    __v: user.__v,
   };
 }
 

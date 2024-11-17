@@ -10,11 +10,10 @@ export interface UserVolunteer {
   userId: User;
   createdAt: string; // '2024-11-14T10:28:51.932Z';
   updatedAt: string; // '2024-11-14T10:28:51.932Z';
-  __v: number; // 0;
 }
 
 export interface UserVolunteerAPI {
-  id: number; // 6735d0e39f8dab0002f9832a;
+  _id: number; // 6735d0e39f8dab0002f9832a;
   name: string; // 'Ester';
   cpf: string; // '958.894.090-77';
   skills: string; // 'React Native';
