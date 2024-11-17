@@ -5,7 +5,7 @@ export * from './auth/ForgotPasswordScreen/ForgotPasswordScreen';
 export * from './auth/SignUpScreen/ChooseAccountTypeScreen/ChooseAccountTypeScreen';
 
 export * from './app/HomeScreen/HomeScreen';
-export * from './app/NewProjectScreen/NewProjectScreen';
+export * from './app/CreateProjectScreen/CreateProjectScreen';
 export * from './app/MyProjectsScreen/MyProjectsScreen';
 export * from './app/MyProfileScreen/MyProfileScreen';
 export * from './app/SettingsScreen/SettingsScreen';

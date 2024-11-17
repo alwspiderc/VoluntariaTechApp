@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleProp, ViewStyle} from 'react-native';
 
-import {useProjectCreate} from '@domain';
+import {useOngProjectCreate} from '@domain';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useAuthCredentials, useToastService} from '@services';
 import {useForm} from 'react-hook-form';
@@ -9,15 +9,14 @@ import {useForm} from 'react-hook-form';
 import {Box, Button, FormTextInput, Header, Screen, Text} from '@components';
 import {AppTabScreenProps} from '@routes';
 
-import {newProjectSchema, NewProjectSchema} from './NewProjectSchema';
+import {createProjectSchema, CreateProjectSchema} from './CreateProjectSchema';
 
-export function NewProjectScreen({
+export function CreateProjectScreen({
   navigation,
-}: AppTabScreenProps<'NewProjectScreen'>) {
+}: AppTabScreenProps<'CreateProjectScreen'>) {
   const {id} = useAuthCredentials();
-  console.log(id);
   const {showToast} = useToastService();
-  const {createProject} = useProjectCreate({
+  const {createOngProject} = useOngProjectCreate({
     onSuccess: () => {
       showToast({message: 'Projeto criado com sucesso', type: 'success'});
       reset();
@@ -29,8 +28,8 @@ export function NewProjectScreen({
     },
   });
   const {control, formState, handleSubmit, reset, clearErrors} =
-    useForm<NewProjectSchema>({
-      resolver: zodResolver(newProjectSchema),
+    useForm<CreateProjectSchema>({
+      resolver: zodResolver(createProjectSchema),
       defaultValues: {
         name: '',
         description: '',
@@ -41,8 +40,8 @@ export function NewProjectScreen({
       mode: 'onChange',
     });
 
-  function submitForm(project: NewProjectSchema) {
-    createProject(project);
+  function submitForm(project: CreateProjectSchema) {
+    createOngProject(project);
   }
 
   return (

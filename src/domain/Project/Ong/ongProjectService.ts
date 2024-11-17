@@ -1,4 +1,4 @@
-import {projectApi} from './projectApi';
+import {ongProjectApi} from './ongProjectApi';
 
 async function create(
   name: string,
@@ -7,7 +7,7 @@ async function create(
   deliveryDate: string,
   ongId: string,
 ) {
-  await projectApi.create(
+  await ongProjectApi.create(
     name,
     description,
     communityLink,
@@ -16,6 +16,6 @@ async function create(
   );
 }
 
-export const projectService = {
+export const ongProjectService = {
   create,
 };

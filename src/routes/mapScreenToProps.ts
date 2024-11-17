@@ -21,7 +21,7 @@ export const mapOngScreenToProps: Record<
     },
   },
 
-  NewProjectScreen: {
+  CreateProjectScreen: {
     label: 'Novo projeto',
     icon: {
       focused: 'plusFill',

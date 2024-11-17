@@ -26,6 +26,6 @@ async function create(
   });
 }
 
-export const projectApi = {
+export const ongProjectApi = {
   create,
 };

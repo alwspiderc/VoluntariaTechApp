@@ -2,6 +2,6 @@ function toProject() {
   return {};
 }
 
-export const projectAdapter = {
+export const ongProjectAdapter = {
   toProject,
 };

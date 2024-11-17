@@ -1,6 +1,6 @@
 import {z} from 'zod';
 
-export const newProjectSchema = z.object({
+export const createProjectSchema = z.object({
   name: z.string().min(3, 'Nome do projeto deve ter no mínimo 3 caracteres'),
   description: z
     .string()
@@ -10,4 +10,4 @@ export const newProjectSchema = z.object({
   ongId: z.string(),
 });
 
-export type NewProjectSchema = z.infer<typeof newProjectSchema>;
+export type CreateProjectSchema = z.infer<typeof createProjectSchema>;

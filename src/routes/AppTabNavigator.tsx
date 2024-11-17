@@ -11,7 +11,7 @@ import {
   HomeScreen,
   MyProfileScreen,
   MyProjectsScreen,
-  NewProjectScreen,
+  CreateProjectScreen,
 } from '@screens';
 
 import {AppTabBar} from './AppTabBar';
@@ -24,7 +24,7 @@ export type AppTabBottomTabParamListVolunteer = {
 
 export type AppTabBottomTabParamList = {
   HomeScreen: undefined;
-  NewProjectScreen: undefined;
+  CreateProjectScreen: undefined;
   MyProfileScreen: undefined;
 };
 const Tab = createBottomTabNavigator<
@@ -47,7 +47,10 @@ export function AppTabNavigator() {
       <Tab.Screen name="HomeScreen" component={HomeScreen} />
 
       {authCredentials?.userType === UserTypeEnum.ONG ? (
-        <Tab.Screen name="NewProjectScreen" component={NewProjectScreen} />
+        <Tab.Screen
+          name="CreateProjectScreen"
+          component={CreateProjectScreen}
+        />
       ) : (
         <Tab.Screen name="MyProjectsScreen" component={MyProjectsScreen} />
       )}

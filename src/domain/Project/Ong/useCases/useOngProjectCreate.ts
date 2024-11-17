@@ -1,9 +1,9 @@
 import {MutationOptions} from '@infra';
 import {useMutation} from '@tanstack/react-query';
 
-import {projectService} from '../projectSevice';
+import {ongProjectService} from '../ongProjectService';
 
-export function useProjectCreate(options?: MutationOptions<void>) {
+export function useOngProjectCreate(options?: MutationOptions<void>) {
   const mutation = useMutation<
     void,
     Error,
@@ -16,7 +16,7 @@ export function useProjectCreate(options?: MutationOptions<void>) {
     }
   >({
     mutationFn: data =>
-      projectService.create(
+      ongProjectService.create(
         data.name,
         data.description,
         data.communityLink,
@@ -36,7 +36,7 @@ export function useProjectCreate(options?: MutationOptions<void>) {
     },
   });
 
-  async function createProject({
+  async function createOngProject({
     name,
     description,
     communityLink,
@@ -59,7 +59,7 @@ export function useProjectCreate(options?: MutationOptions<void>) {
   }
 
   return {
-    createProject,
+    createOngProject,
     // isError,
   };
 }
