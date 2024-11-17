@@ -1,9 +1,10 @@
 import React from 'react';
 
-import {useUserOngUpdate} from '@domain';
+import {useUserOngUpdate, useUserVolunteerUpdate} from '@domain';
+import {UserTypeEnum} from '@enums';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useNavigation} from '@react-navigation/native';
-import {useToastService} from '@services';
+import {useAuthCredentials, useToastService} from '@services';
 import {useForm} from 'react-hook-form';
 
 import {Box, Button, FormTextInput, Screen, Text} from '@components';
@@ -13,7 +14,7 @@ import {
   editProfileOngSchema,
   EditProfileOngSchema,
   editProfileVolunteerSchema,
-  // EditProfileVolunteerSchema,
+  EditProfileVolunteerSchema,
 } from './EditProfileSchema';
 
 export function EditProfileScreen({
@@ -21,26 +22,35 @@ export function EditProfileScreen({
 }: {
   route: {params: AppStackParamList['EditProfileScreen']};
 }) {
+  const {authCredentials} = useAuthCredentials();
   const navigation = useNavigation();
-
-  const {isLoading, updateUserOng} = useUserOngUpdate({
-    onSuccess: () => {
-      navigation.goBack();
-      showToast({message: 'Perfil Editado com com sucesso', type: 'success'});
-    },
-    onError: () => {
-      showToast({message: 'Erro ao tentar editar perfil', type: 'error'});
-    },
-  });
-
   const {user} = route.params;
-
   const isOng = user && 'cnpj' in user;
-
   const {showToast} = useToastService();
 
-  const {control, formState, handleSubmit} = useForm<EditProfileOngSchema>({
-    // | EditProfileVolunteerSchema
+  const handleSuccess = () => {
+    showToast({message: 'Perfil editado com sucesso', type: 'success'});
+    navigation.goBack();
+  };
+
+  const handleError = () => {
+    showToast({message: 'Erro ao tentar editar perfil', type: 'error'});
+  };
+
+  const {isLoading: loadingOng, updateUserOng} = useUserOngUpdate({
+    onSuccess: handleSuccess,
+    onError: handleError,
+  });
+
+  const {isLoading: loadingVolunteer, updateUserVolunteer} =
+    useUserVolunteerUpdate({
+      onSuccess: handleSuccess,
+      onError: handleError,
+    });
+
+  const {control, formState, handleSubmit} = useForm<
+    EditProfileOngSchema | EditProfileVolunteerSchema
+  >({
     resolver: zodResolver(
       isOng ? editProfileOngSchema : editProfileVolunteerSchema,
     ),
@@ -48,8 +58,8 @@ export function EditProfileScreen({
       name: user?.name,
       cnpj: isOng ? user.cnpj : undefined,
       linkImg: user?.linkImg,
-      // cpf: !isOng ? user?.cpf : undefined,
-      // skills: !isOng ? user?.skills : undefined,
+      cpf: !isOng ? user?.cpf : undefined,
+      skills: !isOng ? user?.skills : undefined,
       email: 'teste@teste.com',
       // about: '',
     },
@@ -57,11 +67,18 @@ export function EditProfileScreen({
   });
 
   function submitForm(
-    project: EditProfileOngSchema,
-    // | EditProfileVolunteerSchema,
+    project: EditProfileOngSchema | EditProfileVolunteerSchema,
   ) {
     if (user?.id) {
-      updateUserOng(String(user.id), project);
+      if (authCredentials?.userType === UserTypeEnum.ONG) {
+        updateUserOng(String(user.id), project as EditProfileOngSchema);
+      }
+      if (authCredentials?.userType === UserTypeEnum.VOLUNTARY) {
+        updateUserVolunteer(
+          String(user.id),
+          project as EditProfileVolunteerSchema,
+        );
+      }
     }
   }
   return (
@@ -73,9 +90,25 @@ export function EditProfileScreen({
 
         <FormTextInput
           control={control}
+          name="email"
+          label="Email"
+          placeholder="Digite o email"
+          boxProps={{mb: 's20'}}
+          disabled
+        />
+
+        <FormTextInput
+          control={control}
           name="name"
-          label="Nome do projeto"
+          label="Nome"
           placeholder="Digite o nome do projeto"
+          boxProps={{mb: 's20'}}
+        />
+        <FormTextInput
+          control={control}
+          name="linkImg"
+          label="Link da imagem"
+          placeholder="Digite o link da imagem"
           boxProps={{mb: 's20'}}
         />
 
@@ -89,7 +122,7 @@ export function EditProfileScreen({
           />
         )}
 
-        {/* {!isOng && (
+        {!isOng && (
           <>
             <FormTextInput
               control={control}
@@ -106,7 +139,7 @@ export function EditProfileScreen({
               boxProps={{mb: 's20'}}
             />
           </>
-        )} */}
+        )}
 
         {/* <FormTextInput
           control={control}
@@ -121,7 +154,7 @@ export function EditProfileScreen({
 
         <Button
           disabled={!formState.isValid}
-          loading={isLoading}
+          loading={loadingVolunteer || loadingOng}
           title="Editar Perfil"
           onPress={handleSubmit(submitForm)}
         />

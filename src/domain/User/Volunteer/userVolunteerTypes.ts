@@ -24,3 +24,10 @@ export interface UserVolunteerAPI {
   updatedAt: string; // '2024-11-14T10:28:51.932Z';
   __v: number; // 0;
 }
+
+export interface UpdateUserVolunteerParams {
+  email: string; // 'sorrir@ong.com';
+  name: string; // 'Sorrir';
+  cpf: string; // '33.864.774/0001-10';
+  linkImg: string; // 'https://avatars.githubusercontent.com/u/57070379?v=4';
+}
