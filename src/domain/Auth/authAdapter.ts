@@ -6,6 +6,7 @@ function toAuthCredentials(
   return {
     token: authCredentialsAPI.token,
     userType: authCredentialsAPI.userType,
+    id: authCredentialsAPI.id,
   };
 }
 

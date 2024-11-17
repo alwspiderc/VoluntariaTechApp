@@ -9,10 +9,11 @@ import {AuthCredentialsService} from '../authCredentialsTypes';
 
 export const AuthCredentialsContext = createContext<AuthCredentialsService>({
   authCredentials: null,
-  // userId: null,
+  id: '',
   isLoading: true,
   saveCredentials: async () => {},
   removeCredentials: async () => {},
+  updateUser: () => {},
 });
 
 export function AuthCredentialsProvider({
@@ -41,12 +42,12 @@ export function AuthCredentialsProvider({
   async function startAuthCredentials() {
     try {
       const ac = await authCredentialsStorage.get();
-
       if (ac) {
+        authService.updateToken(ac.token);
         setAuthCredentials(ac);
       }
     } catch (error) {
-      // TODO: handle error
+      console.error('Error on startAuthCredentials', error);
     } finally {
       setIsLoading(false);
     }
@@ -58,13 +59,19 @@ export function AuthCredentialsProvider({
     setAuthCredentials(ac);
   }
 
+  function updateUser() {
+    if (authCredentials) {
+      saveCredentials({...authCredentials});
+    }
+  }
+
   async function removeCredentials(): Promise<void> {
     authService.removeToken();
     authCredentialsStorage.remove();
     setAuthCredentials(null);
   }
 
-  // const userId = authCredentials?.user.id || null;
+  const id = authCredentials?.id || '';
 
   return (
     <AuthCredentialsContext.Provider
@@ -73,7 +80,8 @@ export function AuthCredentialsProvider({
         isLoading,
         saveCredentials,
         removeCredentials,
-        // userId,
+        id,
+        updateUser,
       }}>
       {children}
     </AuthCredentialsContext.Provider>
