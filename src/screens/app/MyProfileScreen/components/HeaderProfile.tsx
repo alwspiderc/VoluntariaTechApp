@@ -13,20 +13,23 @@ export function HeaderProfile() {
 
   return (
     <Box {...$wrapper}>
-      <Box flex={1} alignItems="center">
+      <Box flex={1} flexDirection="row" justifyContent="space-between">
+        <Box width={24} height={24} />
         <Image
           imageURL="https://picsum.photos/200/300"
           height={100}
           width={100}
           borderRadius={50}
         />
+        <Box>
+          <Icon
+            name="settings"
+            size={24}
+            color="gray1"
+            onPress={navigateToSettingsScreen}
+          />
+        </Box>
       </Box>
-      <Icon
-        name="settings"
-        size={24}
-        color="gray1"
-        onPress={navigateToSettingsScreen}
-      />
     </Box>
   );
 }

@@ -27,7 +27,7 @@ export function MyProfileScreen({}: AppTabScreenProps<'MyProfileScreen'>) {
   return (
     <Screen>
       <HeaderProfile />
-      <Text preset="headingSmall" textAlign="center">
+      <Text preset="headingSmall" textAlign="center" paddingHorizontal="s24">
         {user?.name}
       </Text>
 
