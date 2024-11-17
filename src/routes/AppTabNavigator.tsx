@@ -1,5 +1,6 @@
 import React from 'react';
 
+import {UserTypeEnum} from '@enums';
 import {
   BottomTabBarProps,
   createBottomTabNavigator,
@@ -45,7 +46,7 @@ export function AppTabNavigator() {
       }}>
       <Tab.Screen name="HomeScreen" component={HomeScreen} />
 
-      {authCredentials?.userType === 'ong' ? (
+      {authCredentials?.userType === UserTypeEnum.ONG ? (
         <Tab.Screen name="NewProjectScreen" component={NewProjectScreen} />
       ) : (
         <Tab.Screen name="MyProjectsScreen" component={MyProjectsScreen} />

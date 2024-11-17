@@ -1,36 +1,54 @@
 import React from 'react';
 import {StyleProp, ViewStyle} from 'react-native';
 
+import {useProjectCreate} from '@domain';
 import {zodResolver} from '@hookform/resolvers/zod';
-import {useToastService} from '@services';
+import {useAuthCredentials, useToastService} from '@services';
 import {useForm} from 'react-hook-form';
 
 import {Box, Button, FormTextInput, Header, Screen, Text} from '@components';
+import {AppTabScreenProps} from '@routes';
 
 import {newProjectSchema, NewProjectSchema} from './NewProjectSchema';
 
-export function NewProjectScreen() {
+export function NewProjectScreen({
+  navigation,
+}: AppTabScreenProps<'NewProjectScreen'>) {
+  const {id} = useAuthCredentials();
+  console.log(id);
   const {showToast} = useToastService();
-
-  const {control, formState, handleSubmit} = useForm<NewProjectSchema>({
-    resolver: zodResolver(newProjectSchema),
-    defaultValues: {
-      name: '',
-      description: '',
-      linkCommunity: '',
+  const {createProject} = useProjectCreate({
+    onSuccess: () => {
+      showToast({message: 'Projeto criado com sucesso', type: 'success'});
+      reset();
+      clearErrors();
+      navigation.navigate('HomeScreen');
     },
-    mode: 'onChange',
+    onError: () => {
+      showToast({message: 'Erro ao criar projeto', type: 'error'});
+    },
   });
+  const {control, formState, handleSubmit, reset, clearErrors} =
+    useForm<NewProjectSchema>({
+      resolver: zodResolver(newProjectSchema),
+      defaultValues: {
+        name: '',
+        description: '',
+        communityLink: '',
+        deliveryDate: '',
+        ongId: id,
+      },
+      mode: 'onChange',
+    });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   function submitForm(project: NewProjectSchema) {
-    showToast({message: 'Projeto criado com sucesso', type: 'success'});
+    createProject(project);
   }
 
   return (
     <Screen scrollable style={$screen}>
       <Header />
-      <Box>
+      <Box mb="s24">
         <Text preset="headingMedium" mb="s16">
           Criar Novo projeto
         </Text>
@@ -56,9 +74,16 @@ export function NewProjectScreen() {
 
         <FormTextInput
           control={control}
-          name="linkCommunity"
+          name="communityLink"
           label="Link da comunidade"
           placeholder="Cole o link da comunidade"
+          boxProps={{mb: 's20'}}
+        />
+        <FormTextInput
+          control={control}
+          name="deliveryDate"
+          label="Data de entrega"
+          placeholder="Informe a data de entrega"
           boxProps={{mb: 's20'}}
         />
         <Button

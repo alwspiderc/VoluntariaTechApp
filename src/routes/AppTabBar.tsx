@@ -1,5 +1,6 @@
 import React from 'react';
 
+import {UserTypeEnum} from '@enums';
 import {BottomTabBarProps} from '@react-navigation/bottom-tabs';
 import {useAuthCredentials} from '@services';
 
@@ -40,7 +41,9 @@ export function AppTabBar({state, descriptors, navigation}: BottomTabBarProps) {
           ];
 
         const tabItem =
-          authCredentials?.userType === 'ong' ? tabOngItem : tabVolunterItem;
+          authCredentials?.userType === UserTypeEnum.ONG
+            ? tabOngItem
+            : tabVolunterItem;
         const isFocused = state.index === index;
 
         const onPress = () => {
