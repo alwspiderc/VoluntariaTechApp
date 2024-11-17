@@ -1,21 +1,22 @@
+export interface UserOng {
+  id: number; // 6735d7969f8dab0002f98331;
+  name: string; // 'Sorrir';
+  cnpj: string; // '33.864.774/0001-10';
+  linkImg: string; // 'https://avatars.githubusercontent.com/u/57070379?v=4';
+  projects: [];
+  userId: User;
+}
+
 export interface User {
-  id: number; // 1;
-  firstName: string; // 'Maria';
-  lastName: string; // 'Julia';
-  username: string; //'mariajulia';
-  email: string; //'mariajulia@coffstack.com';
-  profileUrl: string; // 'https://nubble-development.s3.sa-east-1.amazonaws.com/backend-integration/1-maria.png';
-  isOnline: boolean; // false;
-  fullName: string; // 'Maria Julia';
+  id: number; // 6735d0e39f8dab0002f98327;
+  email: string; // '
+  password: string; // '$2b$10$m0Z3zAhNFEcWJ/EhqdjJcezmhRjioWrUM0uUfxLXFFI9gl47w0TMe';
+  userType: string; // 'volunter';
 }
 
 export interface UserAPI {
-  id: number; // 1;
-  first_name: string; // 'Maria';
-  last_name: string; // 'Julia';
-  username: string; //'mariajulia';
-  email: string; //'mariajulia@coffstack.com';
-  profile_url: string; // 'https://nubble-development.s3.sa-east-1.amazonaws.com/backend-integration/1-maria.png';
-  is_online: boolean; // false;
-  full_name: string; // 'Maria Julia';
+  id: number; // 6735d0e39f8dab0002f98327;
+  email: string; // '
+  password: string; // '$2b$10$m0Z3zAhNFEcWJ/EhqdjJcezmhRjioWrUM0uUfxLXFFI9gl47w0TMe';
+  userType: string; // 'volunter';
 }
