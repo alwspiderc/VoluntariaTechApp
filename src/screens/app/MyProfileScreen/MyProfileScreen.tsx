@@ -1,6 +1,8 @@
 import React from 'react';
 
+import {useUserVolunteerGetById} from '@domain';
 import {useNavigation} from '@react-navigation/native';
+import {useAuthCredentials} from '@services';
 
 import {Box, Button, Screen, Text} from '@components';
 import {AppTabScreenProps} from '@routes';
@@ -8,6 +10,8 @@ import {AppTabScreenProps} from '@routes';
 import {HeaderProfile} from './components/HeaderProfile';
 
 export function MyProfileScreen({}: AppTabScreenProps<'MyProfileScreen'>) {
+  const {id} = useAuthCredentials();
+  const {user} = useUserVolunteerGetById(id);
   const navigation = useNavigation();
 
   function navigateToEditProfileScreen() {
@@ -18,7 +22,7 @@ export function MyProfileScreen({}: AppTabScreenProps<'MyProfileScreen'>) {
     <Screen>
       <HeaderProfile />
       <Text preset="headingSmall" textAlign="center">
-        Maria Teresa Costa
+        {user?.name}
       </Text>
 
       <Box mt="s40">
