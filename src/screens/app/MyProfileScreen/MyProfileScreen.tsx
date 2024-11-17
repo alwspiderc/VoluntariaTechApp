@@ -1,6 +1,7 @@
 import React from 'react';
 
-import {useUserVolunteerGetById} from '@domain';
+import {useUserOngGetById, useUserVolunteerGetById} from '@domain';
+import {UserTypeEnum} from '@enums';
 import {useNavigation} from '@react-navigation/native';
 import {useAuthCredentials} from '@services';
 
@@ -10,8 +11,13 @@ import {AppTabScreenProps} from '@routes';
 import {HeaderProfile} from './components/HeaderProfile';
 
 export function MyProfileScreen({}: AppTabScreenProps<'MyProfileScreen'>) {
-  const {id} = useAuthCredentials();
-  const {user} = useUserVolunteerGetById(id);
+  const {id, authCredentials} = useAuthCredentials();
+  const {user: volunteer} = useUserVolunteerGetById(id);
+  const {user: ong} = useUserOngGetById(id);
+
+  const user =
+    authCredentials?.userType === UserTypeEnum.VOLUNTARY ? volunteer : ong;
+
   const navigation = useNavigation();
 
   function navigateToEditProfileScreen() {
