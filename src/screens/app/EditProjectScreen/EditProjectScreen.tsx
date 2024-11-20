@@ -77,7 +77,7 @@ export function EditProjectScreen({
       />
       <Button
         disabled={!formState.isValid}
-        title="Criar projeto"
+        title="Editar projeto"
         onPress={handleSubmit(submitForm)}
       />
     </Screen>
