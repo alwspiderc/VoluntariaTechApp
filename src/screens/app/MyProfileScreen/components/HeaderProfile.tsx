@@ -4,7 +4,7 @@ import {useNavigation} from '@react-navigation/native';
 
 import {Box, BoxProps, Icon, Image} from '@components';
 
-export function HeaderProfile() {
+export function HeaderProfile({imageURL}: {imageURL: string | undefined}) {
   const navigation = useNavigation();
 
   function navigateToSettingsScreen() {
@@ -15,12 +15,21 @@ export function HeaderProfile() {
     <Box {...$wrapper}>
       <Box flex={1} flexDirection="row" justifyContent="space-between">
         <Box width={24} height={24} />
-        <Image
-          imageURL="https://picsum.photos/200/300"
-          height={100}
-          width={100}
-          borderRadius={50}
-        />
+        {imageURL === undefined ? (
+          <Icon
+            name="profileFill"
+            size={100}
+            color="gray1"
+            onPress={navigateToSettingsScreen}
+          />
+        ) : (
+          <Image
+            imageURL={imageURL}
+            height={100}
+            width={100}
+            borderRadius={50}
+          />
+        )}
         <Box>
           <Icon
             name="settings"

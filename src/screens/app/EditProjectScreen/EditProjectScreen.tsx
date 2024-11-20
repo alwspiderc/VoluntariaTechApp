@@ -1,29 +1,47 @@
 import React from 'react';
 
+import {useOngProjectUpdate} from '@domain';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useToastService} from '@services';
 import {useForm} from 'react-hook-form';
 
 import {Button, FormTextInput, Screen, Text} from '@components';
+import {AppStackParamList} from '@routes';
 
 import {EditProjectSchema, editProjectSchema} from './EditProjectSchema';
 
-export function EditProjectScreen() {
+export function EditProjectScreen({
+  route,
+}: {
+  route: {params: AppStackParamList['EditProjectScreen']};
+}) {
+  const projectParam = route.params;
   const {showToast} = useToastService();
 
   const {control, formState, handleSubmit} = useForm<EditProjectSchema>({
     resolver: zodResolver(editProjectSchema),
     defaultValues: {
-      name: '',
-      description: '',
-      linkCommunity: '',
+      name: projectParam.name,
+      type: projectParam.type,
+      description: projectParam.description,
+      communityLink: projectParam.communityLink,
+      deliveryDate: projectParam.deliveryDate,
+      ongId: projectParam.ongId?.id,
     },
     mode: 'onChange',
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const {updateProject} = useOngProjectUpdate({
+    onSuccess: () => {
+      showToast({message: 'Projeto criado com sucesso', type: 'success'});
+    },
+    onError: () => {
+      showToast({message: 'Erro ao criar projeto', type: 'error'});
+    },
+  });
+
   function submitForm(project: EditProjectSchema) {
-    showToast({message: 'Projeto criado com sucesso', type: 'success'});
+    updateProject(projectParam.id, project);
   }
   return (
     <Screen canGoBack>
@@ -52,7 +70,7 @@ export function EditProjectScreen() {
 
       <FormTextInput
         control={control}
-        name="linkCommunity"
+        name="communityLink"
         label="Link da comunidade"
         placeholder="Cole o link da comunidade"
         boxProps={{mb: 's20'}}

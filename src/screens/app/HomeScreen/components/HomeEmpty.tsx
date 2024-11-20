@@ -10,7 +10,7 @@ interface Props {
 export function HomeEmpty({loading, error, refetch}: Props) {
   let component = (
     <Text bold preset="paragraphMedium">
-      Não há publicações no seu feed
+      Não há projetos no seu feed
     </Text>
   );
 
@@ -22,7 +22,7 @@ export function HomeEmpty({loading, error, refetch}: Props) {
     component = (
       <>
         <Text bold preset="paragraphMedium" mb="s16">
-          Não foi possível carregar o feed 😢
+          Não foi possível carregar os projetos 😢
         </Text>
         <Button title="recarregar" preset="outline" onPress={refetch} />
       </>

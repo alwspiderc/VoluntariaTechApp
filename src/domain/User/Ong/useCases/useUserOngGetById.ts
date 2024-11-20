@@ -13,6 +13,7 @@ export function useUserOngGetById(id: String) {
 
   return {
     user: data,
+    ongId: data?.id,
     isLoading,
     isFetching,
     isError,

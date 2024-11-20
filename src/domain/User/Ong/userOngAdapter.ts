@@ -6,9 +6,10 @@ function toUserOng(user: UserOngAPI): UserOng {
     name: user.name,
     cnpj: user.cnpj,
     linkImg: user.linkImg,
+    mission: user.mission,
     projects: user.projects,
     userId: {
-      id: user.userId.id,
+      id: user.userId._id,
       email: user.userId.email,
       password: user.userId.password,
       userType: user.userId.userType,

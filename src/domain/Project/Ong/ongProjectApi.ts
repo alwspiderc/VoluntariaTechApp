@@ -1,24 +1,20 @@
 import {api} from '@api';
 
+import {CreateProjectParams} from './ongProjectTypes';
+
 const PROJECT_PATH = 'project';
 
-// {
-//   "name": "Projeto sobre saúde",
-//   "description": "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry",
-//    "communityLink": "https://www.google.com/",
-//    "deliveryDate": "2025-01-17T16:45:30",
-//    "ongId": "6735d7969f8dab0002f9832e"
-// }
-
-async function create(
-  name: string,
-  description: string,
-  communityLink: string,
-  deliveryDate: string,
-  ongId: string,
-) {
+async function create({
+  name,
+  type,
+  description,
+  communityLink,
+  deliveryDate,
+  ongId,
+}: CreateProjectParams) {
   await api.post(PROJECT_PATH, {
     name,
+    type,
     description,
     communityLink,
     deliveryDate,
@@ -26,6 +22,11 @@ async function create(
   });
 }
 
+async function update(id: string, params: CreateProjectParams) {
+  await api.put(`${PROJECT_PATH}/${id}`, params);
+}
+
 export const ongProjectApi = {
   create,
+  update,
 };

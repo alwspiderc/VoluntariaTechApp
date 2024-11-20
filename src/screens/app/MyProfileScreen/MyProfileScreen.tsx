@@ -1,4 +1,5 @@
-import React, {useCallback} from 'react';
+import React, {useCallback, useState} from 'react';
+import {RefreshControl} from 'react-native';
 
 import {useUserOngGetById, useUserVolunteerGetById} from '@domain';
 import {UserTypeEnum} from '@enums';
@@ -15,20 +16,24 @@ export function MyProfileScreen({}: AppTabScreenProps<'MyProfileScreen'>) {
   const {user: volunteer, refetch: refetchVolunteer} =
     useUserVolunteerGetById(id);
   const {user: ong, refetch: refetchOng} = useUserOngGetById(id);
-
+  const [refreshing, setRefreshing] = useState(false);
   const user =
     authCredentials?.userType === UserTypeEnum.VOLUNTARY ? volunteer : ong;
-
+  const refresh =
+    authCredentials?.userType === UserTypeEnum.VOLUNTARY
+      ? refetchVolunteer
+      : refetchOng;
   const navigation = useNavigation();
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    refresh().finally(() => setRefreshing(false));
+  }, [refresh]);
 
   useFocusEffect(
     useCallback(() => {
-      if (authCredentials?.userType === UserTypeEnum.VOLUNTARY) {
-        refetchVolunteer();
-      } else {
-        refetchOng();
-      }
-    }, [authCredentials?.userType, refetchVolunteer, refetchOng]),
+      onRefresh();
+    }, [onRefresh]),
   );
 
   function navigateToEditProfileScreen() {
@@ -36,28 +41,25 @@ export function MyProfileScreen({}: AppTabScreenProps<'MyProfileScreen'>) {
   }
 
   return (
-    <Screen>
-      <HeaderProfile />
+    <Screen
+      scrollable
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }>
+      <HeaderProfile imageURL={user?.linkImg} />
       <Text preset="headingSmall" textAlign="center" paddingHorizontal="s24">
         {user?.name}
       </Text>
-
-      <Box mt="s40">
-        <Text preset="headingSmall" mb="s10">
-          Sobre
-        </Text>
-        <Text preset="paragraphSmall" textAlign="justify">
-          is simply dummy text of the printing and typesetting industry. Lorem
-          Ipsum has been the industry's standard dummy text ever since the
-          1500s, when an unknown printer took a galley of type and scrambled it
-          to make a type specimen book. It has survived not only five centuries,
-          but also the leap into electronic typesetting, remaining essentially
-          unchanged. It was popularised in the 1960s with the release of
-          Letraset sheets containing Lorem Ipsum passages, and more recently
-          with desktop publishing software like Aldus PageMaker including
-          versions of Lorem Ipsum.
-        </Text>
-      </Box>
+      {user && ('mission' in user || user?.description) ? (
+        <Box mt="s40">
+          <Text preset="headingSmall" mb="s10">
+            Sobre
+          </Text>
+          <Text preset="paragraphSmall" textAlign="justify">
+            {'mission' in user ? user.mission : user?.description}
+          </Text>
+        </Box>
+      ) : null}
 
       <Button
         title="Editar perfil"

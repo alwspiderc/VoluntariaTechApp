@@ -1,6 +1,7 @@
 import React from 'react';
 
-import {Member} from '@domain';
+import {ViewVolunteers} from '@domain';
+import {dateUtils} from '@utils';
 
 import {Box} from '../../Box/Box';
 import {Image} from '../../Image/Image';
@@ -9,29 +10,33 @@ import {Text} from '../../Text/Text';
 import {ProjectDetailPlusItem} from './ProjectDetailPlusItem';
 
 export function ProjectBottomItem({
-  members,
-  numberMembers,
+  volunteers,
+  numberVolunteers,
   date,
 }: {
-  members: Member[];
-  numberMembers: number;
+  volunteers: ViewVolunteers[] | undefined;
+  numberVolunteers: number | undefined;
   date: string;
 }) {
   return (
     <Box flexDirection="row" paddingTop="s12" gap="s4" alignItems="center">
       <Box flexDirection="row" gap="s4">
-        {members.map(member => (
+        {volunteers?.map(volunteer => (
           <Image
-            key={member.id}
+            key={volunteer.id}
             height={20}
             width={20}
-            imageURL={member.imageURL}
+            imageURL={volunteer.imageURL}
           />
         ))}
       </Box>
-      <ProjectDetailPlusItem numberMembers={numberMembers - 4} />
+
+      {numberVolunteers && numberVolunteers > 4 ? (
+        <ProjectDetailPlusItem numberMembers={numberVolunteers - 4} />
+      ) : null}
+
       <Text color="gray1" preset="paragraphCaptionSmall">
-        - {date}
+        {dateUtils.formatDateBR(date)}
       </Text>
     </Box>
   );

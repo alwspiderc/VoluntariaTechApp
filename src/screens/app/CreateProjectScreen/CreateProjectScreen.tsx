@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleProp, ViewStyle} from 'react-native';
 
-import {useOngProjectCreate} from '@domain';
+import {useOngProjectCreate, useUserOngGetById} from '@domain';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useAuthCredentials, useToastService} from '@services';
 import {useForm} from 'react-hook-form';
@@ -15,19 +15,21 @@ export function CreateProjectScreen({
   navigation,
 }: AppTabScreenProps<'CreateProjectScreen'>) {
   const {id} = useAuthCredentials();
+  const {ongId} = useUserOngGetById(id);
+
   const {showToast} = useToastService();
   const {createOngProject} = useOngProjectCreate({
     onSuccess: () => {
       showToast({message: 'Projeto criado com sucesso', type: 'success'});
       reset();
-      clearErrors();
       navigation.navigate('HomeScreen');
     },
     onError: () => {
       showToast({message: 'Erro ao criar projeto', type: 'error'});
     },
   });
-  const {control, formState, handleSubmit, reset, clearErrors} =
+
+  const {control, formState, handleSubmit, reset} =
     useForm<CreateProjectSchema>({
       resolver: zodResolver(createProjectSchema),
       defaultValues: {
@@ -35,12 +37,16 @@ export function CreateProjectScreen({
         description: '',
         communityLink: '',
         deliveryDate: '',
-        ongId: id,
+        type: '',
+        ongId: ongId,
       },
       mode: 'onChange',
     });
 
+  const {isValid} = formState;
+
   function submitForm(project: CreateProjectSchema) {
+    console.log('project', project);
     createOngProject(project);
   }
 
@@ -62,9 +68,17 @@ export function CreateProjectScreen({
 
         <FormTextInput
           control={control}
+          name="type"
+          label="Tipo do projeto"
+          placeholder="Digite o tipo do projeto"
+          boxProps={{mb: 's20'}}
+        />
+
+        <FormTextInput
+          control={control}
           name="description"
           label="Decrição detalhada sobre o projeto"
-          placeholder="Informe a descrição sobre o projeto"
+          placeholder="Informe a descrição do projeto"
           multiline
           numberOfLines={10}
           style={{height: 200}}
@@ -86,7 +100,7 @@ export function CreateProjectScreen({
           boxProps={{mb: 's20'}}
         />
         <Button
-          disabled={!formState.isValid}
+          disabled={!isValid}
           title="Criar projeto"
           onPress={handleSubmit(submitForm)}
         />

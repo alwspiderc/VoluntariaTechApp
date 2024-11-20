@@ -60,8 +60,8 @@ export function EditProfileScreen({
       linkImg: user?.linkImg,
       cpf: !isOng ? user?.cpf : undefined,
       skills: !isOng ? user?.skills : undefined,
-      email: 'teste@teste.com',
-      // about: '',
+      description: !isOng ? user?.description : undefined,
+      mission: isOng ? user?.mission : undefined,
     },
     mode: 'onChange',
   });
@@ -82,20 +82,11 @@ export function EditProfileScreen({
     }
   }
   return (
-    <Screen canGoBack>
+    <Screen canGoBack scrollable>
       <Box>
         <Text preset="headingMedium" mb="s16">
           Editar Perfil
         </Text>
-
-        <FormTextInput
-          control={control}
-          name="email"
-          label="Email"
-          placeholder="Digite o email"
-          boxProps={{mb: 's20'}}
-          disabled
-        />
 
         <FormTextInput
           control={control}
@@ -141,16 +132,16 @@ export function EditProfileScreen({
           </>
         )}
 
-        {/* <FormTextInput
+        <FormTextInput
           control={control}
-          name="about"
-          label="Sobre"
+          name={isOng ? 'mission' : 'description'}
+          label={isOng ? 'Missão' : 'Descrição'}
           placeholder="Escreva um pouco sobre você."
           multiline
           numberOfLines={10}
           style={{height: 200}}
           boxProps={{mb: 's20'}}
-        /> */}
+        />
 
         <Button
           disabled={!formState.isValid}

@@ -1,21 +1,24 @@
-import {ongProjectApi} from './ongProjectApi';
+import {projectApi} from '../projectApi';
 
-async function create(
-  name: string,
-  description: string,
-  communityLink: string,
-  deliveryDate: string,
-  ongId: string,
-) {
-  await ongProjectApi.create(
-    name,
-    description,
-    communityLink,
-    deliveryDate,
-    ongId,
-  );
+import {ongProjectAdapter} from './ongProjectAdapter';
+import {ongProjectApi} from './ongProjectApi';
+import {CreateProjectParams, ViewOngProjects} from './ongProjectTypes';
+
+async function create(params: CreateProjectParams) {
+  await ongProjectApi.create(params);
+}
+
+async function getList(): Promise<ViewOngProjects[]> {
+  const ongProjectAPI = await projectApi.getList();
+  return ongProjectAPI.map(ongProjectAdapter.toOngProject);
+}
+
+async function update(id: string, params: CreateProjectParams) {
+  await ongProjectApi.update(id, params);
 }
 
 export const ongProjectService = {
   create,
+  getList,
+  update,
 };

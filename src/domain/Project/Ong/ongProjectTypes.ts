@@ -1,46 +1,64 @@
-// {
-//   "_id": "6739fcb9281886ff44f53fc6",
-//   "name": "Projeto sobre saúde",
-//   "description": "is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry",
-//   "communityLink": "https://www.google.com/",
-//   "volunteers": [],
-//   "status": "AGUARDANDO",
-//   "active": true,
-//   "deliveryDate": "2025-01-17T19:45:30.000Z",
-//   "ongId": null,
-//   "createdAt": "2024-11-17T14:24:57.171Z",
-//   "updatedAt": "2024-11-17T14:24:57.171Z",
-//   "__v": 0
-// }
+// TODO: DELETE THIS FILE
 
-export interface Project {
-  id: number;
-  title: string;
-  details: string;
-  type: string;
-  date: string;
-  imageURL: string;
-  members: Member[];
-  numberMembers: number;
-}
+import {ViewVolunteers, ViewVolunteersAPI} from '../Volunteer';
 
-export interface Member {
-  id: number;
+export interface ViewOngProjects {
+  active: boolean;
+  id: string;
   name: string;
-  imageURL: string;
+  description: string;
+  communityLink: string;
+  volunteers?: ViewVolunteers[];
   status: string;
-  skills: string;
-  availability?: string;
-  reason?: string;
+  deliveryDate: string;
+  type: string;
+  ongId?: Ong;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export interface MyProject {
-  id: number;
-  title: string;
-  details: string;
-  type: string;
-  date: string;
-  imageURL: string;
+export interface ViewOngProjectsAPI {
+  active: boolean;
+  _id: string;
+  name: string;
+  description: string;
+  communityLink: string;
+  volunteers?: ViewVolunteersAPI[];
   status: string;
-  numberMembers: number;
+  deliveryDate: string;
+  type: string;
+  ongId?: OngAPI;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+
+export interface Ong {
+  id: string;
+  cnpj: string;
+  linkImg: string;
+  mission: string;
+  name: string;
+  projects: string[];
+  userId: string;
+}
+
+export interface OngAPI {
+  __v: number;
+  _id: string;
+  cnpj: string;
+  linkImg: string;
+  mission: string;
+  name: string;
+  projects: string[];
+  userId: string;
+}
+
+export interface CreateProjectParams {
+  name: string;
+  type: string;
+  description: string;
+  communityLink: string;
+  deliveryDate: string;
+  ongId: string;
 }

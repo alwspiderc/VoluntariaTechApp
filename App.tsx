@@ -17,8 +17,9 @@ import {theme} from './src/theme/theme';
 
 initializeStorage(asyncStorage);
 
+const queryClient = new QueryClient();
+
 function App(): React.JSX.Element {
-  const queryClient = new QueryClient();
   return (
     <AuthCredentialsProvider>
       <QueryClientProvider client={queryClient}>

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import {MyProject, Project} from '@domain';
+import {ViewOngProjects, ViewVolunteerProjects} from '@domain';
 
 import {Box} from '../../Box/Box';
 import {Text} from '../../Text/Text';
@@ -8,23 +8,23 @@ import {Text} from '../../Text/Text';
 import {ProjectBottomItem} from './ProjectBottomItem';
 
 interface Props {
-  project: Project | MyProject;
+  project: ViewVolunteerProjects | ViewOngProjects;
 }
 
 export function ProjectDetailsItem({project}: Props) {
   return (
     <Box paddingLeft="s8" justifyContent="center" flex={1}>
       <Text color="gray1" preset="paragraphSmall">
-        {project.type}
+        {project?.type}
       </Text>
       <Text color="grayBlack" preset="paragraphSmall" bold>
-        {project.title}
+        {project.name}
       </Text>
-      {'members' in project && (
+      {project && (
         <ProjectBottomItem
-          members={project.members}
-          numberMembers={project.numberMembers}
-          date={project.date}
+          volunteers={project?.volunteers}
+          numberVolunteers={project?.volunteers?.length}
+          date={project.deliveryDate}
         />
       )}
     </Box>

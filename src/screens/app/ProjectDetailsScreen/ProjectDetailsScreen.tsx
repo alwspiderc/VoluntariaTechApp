@@ -1,62 +1,63 @@
 import React from 'react';
 import {FlatList, ListRenderItemInfo, StyleProp, ViewStyle} from 'react-native';
 
-import {Member, MyProject, Project} from '@domain';
-import {StatusApplicationEnum, UserTypeEnum} from '@enums';
+import {ViewOngProjects, ViewVolunteerProjects} from '@domain';
+import {
+  // StatusApplicationEnum,
+  UserTypeEnum,
+} from '@enums';
 import {useNavigation} from '@react-navigation/native';
 import {useAuthCredentials} from '@services';
 
 import {
   Box,
   Button,
-  Icon,
-  Image,
+  // Icon,
+  // Image,
   PressableBox,
   Screen,
   Text,
 } from '@components';
 import {useAppNavigation, useAppSafeArea} from '@hooks';
-import {$shadowProps} from '@theme';
+// import {$shadowProps} from '@theme';
 
-const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
-  APROVADA: 'success',
-  RECUSADA: 'error',
-  AGUARDANDO: 'carrotSecondary',
-};
+// const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
+//   APROVADA: 'success',
+//   RECUSADA: 'error',
+//   AGUARDANDO: 'carrotSecondary',
+// };
 
 export function ProjectDetailsScreen({
   route,
 }: {
-  route: {params: Project | MyProject};
+  route: {params: ViewVolunteerProjects | ViewOngProjects};
 }) {
   const navigation = useNavigation();
   const {top} = useAppSafeArea();
   const {authCredentials} = useAuthCredentials();
   const navigate = useAppNavigation();
+  const projectParam = route.params;
 
-  const title = route.params.title;
-  const details = route.params.details;
-  const members = 'members' in route.params ? route.params.members : [];
-
-  const status = 'status' in route.params ? route.params.status : undefined;
+  // const status = 'status' in route.params ? route.params.status : undefined;
 
   function navigateToCreateApplicationScreen() {
-    navigate.toCreateApplicationScreen();
+    navigate.toCreateApplicationScreen(projectParam);
   }
   function navigateToEditProjectScreen() {
     // TODO: navigate to edit project screen
     // navigate.toEditProjectScreen();
-    navigation.navigate('EditProjectScreen');
+    navigation.navigate('EditProjectScreen', projectParam);
   }
-  function navigateToProfileDetailsScreen(member: Member) {
-    navigation.navigate('ProfileDetailsScreen', {
-      name: member.name,
-      imageURL: member.imageURL,
-      skills: member.skills,
-      availability: 'Segunda pela manhã',
-      reason:
-        'Desejo fazer parte do projeto porque me identifico com o tema e porque quero melhorar minhas habilidades na praticando.',
-    });
+  function navigateToProfileDetailsScreen(member: ViewVolunteerProjects) {
+    member;
+    // navigation.navigate('ProfileDetailsScreen', {
+    //   name: member.name,
+    //   imageURL: member.imageURL,
+    //   skills: member.skills,
+    //   availability: 'Segunda pela manhã',
+    //   reason:
+    //     'Desejo fazer parte do projeto porque me identifico com o tema e porque quero melhorar minhas habilidades na praticando.',
+    // });
     // TODO: navigate to details profile screen
     // navigate.toDetailsProfileScreen();
   }
@@ -71,12 +72,12 @@ export function ProjectDetailsScreen({
     flex: 1,
   };
 
-  function renderItem({item}: ListRenderItemInfo<Member>) {
+  function renderItem({item}: ListRenderItemInfo<ViewVolunteerProjects>) {
     return (
       <Box>
         {authCredentials?.userType === UserTypeEnum.ONG && (
           <PressableBox onPress={() => navigateToProfileDetailsScreen(item)}>
-            <Box
+            {/* <Box
               flexDirection="row"
               justifyContent="space-between"
               style={$shadowProps}
@@ -125,7 +126,7 @@ export function ProjectDetailsScreen({
               <Box justifyContent="center">
                 <Icon name="chevronRight" />
               </Box>
-            </Box>
+            </Box> */}
           </PressableBox>
         )}
       </Box>
@@ -135,7 +136,7 @@ export function ProjectDetailsScreen({
   return (
     <Screen canGoBack style={$screen} leftCanGoBack>
       <FlatList
-        data={members}
+        data={[]}
         renderItem={renderItem}
         keyExtractor={item => item.id.toString()}
         pagingEnabled
@@ -144,48 +145,45 @@ export function ProjectDetailsScreen({
           <Box>
             <Box marginHorizontal="s24">
               <Text preset="headingMedium" mb="s16">
-                {title}
+                {projectParam.name}
               </Text>
               <Text mb="s56" textAlign="justify">
-                {details}
+                {projectParam.description}
               </Text>
             </Box>
 
             {authCredentials?.userType === UserTypeEnum.VOLUNTARY && (
               <>
-                {status ? (
-                  <>
-                    {status === StatusApplicationEnum.APPROVED && (
-                      <Box pb="s40" paddingHorizontal="s24">
-                        <Button
-                          title="Link da comunidade"
-                          preset="outline"
-                          onPress={handleGoLinkCommunity}
-                        />
-                      </Box>
-                    )}
-
-                    <Box
-                      width={'100%'}
-                      height={70}
-                      bg={colorStatus[status]}
-                      justifyContent="center"
-                      alignItems="center"
-                      mt={
-                        status === StatusApplicationEnum.APPROVED ? 's0' : 's60'
-                      }>
-                      <Text preset="headingMedium">{status}</Text>
+                {/* <>
+                  {status === StatusApplicationEnum.APPROVED && (
+                    <Box pb="s40" paddingHorizontal="s24">
+                      <Button
+                        title="Link da comunidade"
+                        preset="outline"
+                        onPress={handleGoLinkCommunity}
+                      />
                     </Box>
-                  </>
-                ) : (
-                  <Box pb="s40" marginHorizontal="s24">
-                    <Button
-                      title="Me candidatar"
-                      preset="outline"
-                      onPress={navigateToCreateApplicationScreen}
-                    />
+                  )}
+
+                  <Box
+                    width={'100%'}
+                    height={70}
+                    bg={colorStatus[status]}
+                    justifyContent="center"
+                    alignItems="center"
+                    mt={
+                      status === StatusApplicationEnum.APPROVED ? 's0' : 's60'
+                    }>
+                    <Text preset="headingMedium">{status}</Text>
                   </Box>
-                )}
+                </> */}
+                <Box pb="s40" marginHorizontal="s24">
+                  <Button
+                    title="Me candidatar"
+                    preset="outline"
+                    onPress={navigateToCreateApplicationScreen}
+                  />
+                </Box>
               </>
             )}
 
@@ -193,7 +191,7 @@ export function ProjectDetailsScreen({
               <Box paddingHorizontal="s24">
                 <Box pb="s40">
                   <Button
-                    title="Editar"
+                    title="Editar Projeto"
                     onPress={navigateToEditProjectScreen}
                     mb="s16"
                   />

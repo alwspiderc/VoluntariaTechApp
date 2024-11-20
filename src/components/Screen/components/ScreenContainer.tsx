@@ -4,13 +4,19 @@ import {ScrollView, View} from 'react-native';
 interface Props {
   children: React.ReactNode;
   backgroundColor: string;
+  refreshControl?: React.ReactElement;
 }
 
-export function ScrollViewContainer({children, backgroundColor}: Props) {
+export function ScrollViewContainer({
+  children,
+  backgroundColor,
+  refreshControl,
+}: Props) {
   return (
     <ScrollView
       keyboardShouldPersistTaps="handled"
-      style={{backgroundColor, flex: 1}}>
+      style={{backgroundColor, flex: 1}}
+      refreshControl={refreshControl}>
       {children}
     </ScrollView>
   );

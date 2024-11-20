@@ -12,6 +12,7 @@ export interface ScreenProps extends BoxProps {
   scrollable?: boolean;
   title?: string;
   leftCanGoBack?: boolean;
+  refreshControl?: React.ReactElement;
 }
 
 export function Screen({
@@ -21,6 +22,7 @@ export function Screen({
   style,
   title,
   leftCanGoBack = false,
+  refreshControl,
   ...boxProps
 }: ScreenProps) {
   const {top, bottom} = useAppSafeArea();
@@ -31,7 +33,9 @@ export function Screen({
     <KeyboardAvoidingView
       style={{flex: 1}}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Container backgroundColor={colors.background}>
+      <Container
+        backgroundColor={colors.background}
+        refreshControl={refreshControl}>
         <Box
           paddingHorizontal="s24"
           style={[{paddingTop: top, paddingBottom: bottom}, style]}

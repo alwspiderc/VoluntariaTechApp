@@ -24,8 +24,7 @@ export function ForgotPasswordScreen({
   });
 
   function submitForm(values: ForgotPasswordSchema) {
-    console.log(values);
-    //TODO: Submit form
+    values;
   }
 
   return (

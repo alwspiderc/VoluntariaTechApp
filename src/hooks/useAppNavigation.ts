@@ -1,3 +1,4 @@
+import {ViewVolunteerProjects} from '@domain';
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 // import {useAuthCredentials} from '@services';
@@ -23,8 +24,10 @@ export function useAppNavigation() {
     navigation.push('ProjectDetailsScreen', params);
   }
 
-  function toCreateApplicationScreen(): void {
-    navigation.navigate('CreateApplicationScreen');
+  function toCreateApplicationScreen(
+    projectParam: ViewVolunteerProjects,
+  ): void {
+    navigation.navigate('CreateApplicationScreen', projectParam);
   }
   // function toPostDetails(params: Params): void {
   //   navigation.push('PostCommentScreen', {...params, showPost: true});

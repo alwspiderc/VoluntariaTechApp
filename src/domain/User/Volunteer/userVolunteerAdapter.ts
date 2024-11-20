@@ -7,9 +7,10 @@ function toUserVolunteer(user: UserVolunteerAPI): UserVolunteer {
     cpf: user.cpf,
     skills: user.skills,
     linkImg: user.linkImg,
+    description: user.description,
     applications: user.applications,
     userId: {
-      id: user.userId.id,
+      id: user.userId._id,
       email: user.userId.email,
       password: user.userId.password,
       userType: user.userId.userType,

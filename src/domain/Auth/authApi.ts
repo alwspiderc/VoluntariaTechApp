@@ -28,7 +28,6 @@ async function signUpOng(signUpData: SignUpOngData): Promise<void> {
   const dataToSend = {...signUpData};
   delete dataToSend.passwordConfirmation;
 
-  console.log('signUpData', dataToSend);
   await api.post('register', dataToSend);
 }
 

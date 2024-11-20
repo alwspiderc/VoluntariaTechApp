@@ -1,11 +1,12 @@
 import React from 'react';
 
-import {MyProject, Project} from '@domain';
+import {ViewOngProjects, ViewVolunteerProjects} from '@domain';
 
 import {useAppNavigation} from '@hooks';
 import {$shadowProps} from '@theme';
 
 import {Box, PressableBox} from '../Box/Box';
+import {Icon} from '../Icon/Icon';
 import {Image} from '../Image/Image';
 
 import {ProjectDetailsItem} from './components/ProjectDetailsItem';
@@ -16,9 +17,10 @@ const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
   AGUARDANDO: 'carrotSecondary',
 };
 interface Props {
-  project: Project | MyProject;
+  project: ViewVolunteerProjects | ViewOngProjects;
+  isStatus?: boolean;
 }
-export function ProjectItem({project}: Props) {
+export function ProjectItem({project, isStatus = false}: Props) {
   const navigate = useAppNavigation();
 
   function navigateToProjectDetailsScreen() {
@@ -35,11 +37,18 @@ export function ProjectItem({project}: Props) {
       paddingVertical="s10"
       justifyContent="space-between"
       style={$shadowProps}>
-      <Image imageURL={project.imageURL} />
+      {project?.ongId?.linkImg ? (
+        <Image imageURL={project?.ongId?.linkImg} />
+      ) : (
+        <Icon name="search" size={100} color="gray1" />
+      )}
+
       <ProjectDetailsItem project={project} />
       <Box
         backgroundColor={
-          'status' in project ? colorStatus[project.status] : undefined
+          'status' in project && isStatus
+            ? colorStatus[project.status]
+            : undefined
         }
         width={7}
       />

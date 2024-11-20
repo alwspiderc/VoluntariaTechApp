@@ -1,7 +1,9 @@
 import React from 'react';
 
+import {useCreateApplicationVolunteer} from '@domain';
+import {StatusApplicationEnum} from '@enums';
 import {zodResolver} from '@hookform/resolvers/zod';
-import {useToastService} from '@services';
+import {useAuthCredentials, useToastService} from '@services';
 import {useForm} from 'react-hook-form';
 
 import {Button, FormTextInput, Screen, Text} from '@components';
@@ -12,20 +14,37 @@ import {
   CreateApplicationSchema,
 } from './CreateApplicationSchema';
 
-export function CreateApplicationScreen({}: AppScreenProps<'CreateApplicationScreen'>) {
+export function CreateApplicationScreen({
+  route,
+  navigation,
+}: AppScreenProps<'CreateApplicationScreen'>) {
+  const {id} = useAuthCredentials();
+  const {id: projectId} = route.params;
   const {showToast} = useToastService();
-
   const {control, formState, handleSubmit} = useForm<CreateApplicationSchema>({
     resolver: zodResolver(createApplicationSchema),
     defaultValues: {
+      voluntaryId: id,
+      projectId: projectId,
       availability: '',
-      motivation: '',
+      description: '',
+      status: StatusApplicationEnum.WAITING,
     },
     mode: 'onChange',
   });
 
-  function submitForm() {
-    showToast({message: 'Candidatura enviada com sucesso', type: 'success'});
+  const {createApplication} = useCreateApplicationVolunteer({
+    onSuccess: () => {
+      showToast({message: 'Candidatura enviada com sucesso', type: 'success'});
+      navigation.goBack();
+    },
+    onError: () => {
+      showToast({message: 'Erro ao enviar candidatura', type: 'error'});
+    },
+  });
+
+  function submitForm(application: CreateApplicationSchema) {
+    createApplication(application);
   }
 
   return (
@@ -42,7 +61,7 @@ export function CreateApplicationScreen({}: AppScreenProps<'CreateApplicationScr
       />
       <FormTextInput
         control={control}
-        name="motivation"
+        name="description"
         label="Por que você deseja participar do projeto?"
         placeholder="Informe sua disponibilidade"
         multiline

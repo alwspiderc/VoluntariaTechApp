@@ -1,12 +1,12 @@
 export interface User {
-  id: number; // 6735d0e39f8dab0002f98327;
+  id: string; // 6735d0e39f8dab0002f98327;
   email: string; // '
   password: string; // '$2b$10$m0Z3zAhNFEcWJ/EhqdjJcezmhRjioWrUM0uUfxLXFFI9gl47w0TMe';
   userType: string; // 'volunter';
 }
 
 export interface UserAPI {
-  id: number; // 6735d0e39f8dab0002f98327;
+  _id: string; // 6735d0e39f8dab0002f98327;
   email: string; // '
   password: string; // '$2b$10$m0Z3zAhNFEcWJ/EhqdjJcezmhRjioWrUM0uUfxLXFFI9gl47w0TMe';
   userType: string; // 'volunter';

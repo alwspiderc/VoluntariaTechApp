@@ -2,27 +2,11 @@ import {MutationOptions} from '@infra';
 import {useMutation} from '@tanstack/react-query';
 
 import {ongProjectService} from '../ongProjectService';
+import {CreateProjectParams} from '../ongProjectTypes';
 
 export function useOngProjectCreate(options?: MutationOptions<void>) {
-  const mutation = useMutation<
-    void,
-    Error,
-    {
-      name: string;
-      description: string;
-      communityLink: string;
-      deliveryDate: string;
-      ongId: string;
-    }
-  >({
-    mutationFn: data =>
-      ongProjectService.create(
-        data.name,
-        data.description,
-        data.communityLink,
-        data.deliveryDate,
-        data.ongId,
-      ),
+  const mutation = useMutation<void, Error, CreateProjectParams>({
+    mutationFn: data => ongProjectService.create(data as CreateProjectParams),
     retry: false,
     onSuccess: () => {
       if (options?.onSuccess) {
@@ -38,19 +22,15 @@ export function useOngProjectCreate(options?: MutationOptions<void>) {
 
   async function createOngProject({
     name,
+    type,
     description,
     communityLink,
     deliveryDate,
     ongId,
-  }: {
-    name: string;
-    description: string;
-    communityLink: string;
-    deliveryDate: string;
-    ongId: string;
-  }) {
+  }: CreateProjectParams) {
     mutation.mutate({
       name: name,
+      type: type,
       description: description,
       communityLink: communityLink,
       deliveryDate: deliveryDate,
