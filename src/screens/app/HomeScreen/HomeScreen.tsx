@@ -1,5 +1,11 @@
 import React, {useState} from 'react';
-import {FlatList, ListRenderItemInfo, StyleProp, ViewStyle} from 'react-native';
+import {
+  FlatList,
+  ListRenderItemInfo,
+  RefreshControl,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
 
 import {
   useOngProjectList,
@@ -14,6 +20,9 @@ import {Box, Header, Icon, ProjectItem, Screen, TextInput} from '@components';
 import {HomeEmpty} from './components/HomeEmpty';
 
 export function HomeScreen() {
+  const [refreshing, setRefreshing] = useState(false);
+  const [search, setSearch] = useState('');
+
   const {authCredentials} = useAuthCredentials();
 
   const {
@@ -22,9 +31,18 @@ export function HomeScreen() {
     refetch,
   } = useVolunteerProjectList();
 
-  const {ongProjectList, isLoading: loadingOngProjectList} =
-    useOngProjectList();
-  const [search, setSearch] = useState('');
+  const {
+    ongProjectList,
+    isLoading: loadingOngProjectList,
+    refetch: refetchOngProjectList,
+  } = useOngProjectList();
+
+  function onRefresh() {
+    setRefreshing(true);
+    refetch();
+    refetchOngProjectList();
+    setRefreshing(false);
+  }
 
   function renderItem({item}: ListRenderItemInfo<ViewVolunteerProjects>) {
     return (
@@ -72,6 +90,10 @@ export function HomeScreen() {
               refetch();
             }}
           />
+        }
+        refreshing={refreshing}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
       />
     </Screen>
