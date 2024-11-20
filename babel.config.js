@@ -17,6 +17,7 @@ module.exports = {
           '@infra': './src/infra',
           '@services': './src/services',
           '@enums': './src/enums',
+          '@utils': './src/utils',
         },
       },
     ],
