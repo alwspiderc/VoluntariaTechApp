@@ -1,5 +1,11 @@
 import React from 'react';
-import {FlatList, ListRenderItemInfo, StyleProp, ViewStyle} from 'react-native';
+import {
+  FlatList,
+  Linking,
+  ListRenderItemInfo,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
 
 import {ViewOngProjects, ViewVolunteerProjects} from '@domain';
 import {
@@ -62,7 +68,7 @@ export function ProjectDetailsScreen({
     // navigate.toDetailsProfileScreen();
   }
   function handleGoLinkCommunity() {
-    // TODO: handle go link community
+    Linking.openURL(projectParam.communityLink);
   }
 
   const $screen: StyleProp<ViewStyle> = {
