@@ -53,7 +53,9 @@ export function MyProfileScreen({}: AppTabScreenProps<'MyProfileScreen'>) {
       {user && ('mission' in user || user?.description) ? (
         <Box mt="s40">
           <Text preset="headingSmall" mb="s10">
-            Sobre
+            {authCredentials?.userType === UserTypeEnum.VOLUNTARY
+              ? 'Sobre'
+              : 'Missão'}
           </Text>
           <Text preset="paragraphSmall" textAlign="justify">
             {'mission' in user ? user.mission : user?.description}
