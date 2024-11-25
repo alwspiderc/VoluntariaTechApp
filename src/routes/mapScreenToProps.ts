@@ -52,7 +52,7 @@ export const mapVolunterScreenToProps: Record<
   },
 
   MyProjectsScreen: {
-    label: 'Projetos',
+    label: 'Candidaturas',
     icon: {
       focused: 'fileFill',
     },
