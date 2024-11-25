@@ -1,8 +1,8 @@
 import {MutationOptions} from '@infra';
 import {useMutation} from '@tanstack/react-query';
 
+import {CreateApplicationParams} from '../volunteerApplicationTypes';
 import {volunteerProjectService} from '../volunteerProjectService';
-import {CreateApplicationParams} from '../volunteerProjectTypes';
 
 export function useCreateApplicationVolunteer(options?: MutationOptions<void>) {
   const mutation = useMutation<void, Error, CreateApplicationParams>({

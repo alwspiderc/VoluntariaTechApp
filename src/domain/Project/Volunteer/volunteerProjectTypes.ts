@@ -50,11 +50,3 @@ export interface ViewVolunteersAPI {
   availability?: string;
   reason?: string;
 }
-
-export interface CreateApplicationParams {
-  voluntaryId: string;
-  projectId: string;
-  availability: string;
-  description: string;
-  status?: string | undefined;
-}
