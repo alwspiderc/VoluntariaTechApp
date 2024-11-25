@@ -1,24 +1,16 @@
-import {useAuthCredentials} from '@services';
 import {useQuery} from '@tanstack/react-query';
 
 import {ongProjectService} from '../ongProjectService';
 
-export function useOngProjectList() {
-  const {authCredentials} = useAuthCredentials();
-
+export function useOngProjectList(ongId: string) {
   const {data, isLoading, isError, refetch, isFetching} = useQuery({
     queryKey: ['ongProjectList'],
-    queryFn: () => ongProjectService.getList(),
+    queryFn: () => ongProjectService.getList(ongId),
     staleTime: 1000 * 30,
   });
 
-  const ongProjectList = data?.filter(
-    project =>
-      project?.ongId?.userId && project.ongId.userId === authCredentials?.id,
-  );
-
   return {
-    ongProjectList,
+    ongProjectList: data,
     isLoading,
     isFetching,
     isError,

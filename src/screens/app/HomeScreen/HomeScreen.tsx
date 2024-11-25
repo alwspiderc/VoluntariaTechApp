@@ -9,6 +9,7 @@ import {
 
 import {
   useOngProjectList,
+  useUserOngGetById,
   useVolunteerProjectList,
   ViewVolunteerProjects,
 } from '@domain';
@@ -23,7 +24,8 @@ export function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [search, setSearch] = useState('');
 
-  const {authCredentials} = useAuthCredentials();
+  const {authCredentials, id} = useAuthCredentials();
+  const {ongId} = useUserOngGetById(id);
 
   const {
     volunteerProjectList,
@@ -35,7 +37,7 @@ export function HomeScreen() {
     ongProjectList,
     isLoading: loadingOngProjectList,
     refetch: refetchOngProjectList,
-  } = useOngProjectList();
+  } = useOngProjectList(ongId ?? '');
 
   function onRefresh() {
     setRefreshing(true);

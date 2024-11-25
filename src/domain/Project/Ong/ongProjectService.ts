@@ -8,8 +8,8 @@ async function create(params: CreateProjectParams) {
   await ongProjectApi.create(params);
 }
 
-async function getList(): Promise<ViewOngProjects[]> {
-  const ongProjectAPI = await projectApi.getList();
+async function getList(ongId: string): Promise<ViewOngProjects[]> {
+  const ongProjectAPI = await projectApi.getList({ongId});
   return ongProjectAPI.map(ongProjectAdapter.toOngProject);
 }
 

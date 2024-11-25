@@ -54,6 +54,10 @@ export interface OngAPI {
   userId: string;
 }
 
+export interface ViewVolunteersProjectsFilterParams {
+  voluntaryId?: string;
+}
+
 export interface CreateProjectParams {
   name: string;
   type: string;
