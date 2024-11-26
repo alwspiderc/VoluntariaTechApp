@@ -1,43 +1,36 @@
-import {ViewVolunteerProjects} from '@domain';
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-// import {useAuthCredentials} from '@services';
 
 import {AppStackParamList} from '@routes';
 
 export function useAppNavigation() {
-  // const {authCredentials} = useAuthCredentials();
-
   const navigation =
     useNavigation<NativeStackNavigationProp<AppStackParamList>>();
 
-  // function toProfile(userId: number) {
-  //   if (authCredentials?.user.id === userId) {
-  //     navigation.navigate('AppTabNavigator', {screen: 'MyProfileScreen'});
-  //   } else {
-  //     navigation.push('ProfileScreen', {userId});
-  //   }
-  // }
-
-  type Params = AppStackParamList['ProjectDetailsScreen'];
-  function toProjectDetails(params: Params): void {
+  type ParamsProjectDetails = AppStackParamList['ProjectDetailsScreen'];
+  function toProjectDetails(params: ParamsProjectDetails): void {
     navigation.push('ProjectDetailsScreen', params);
   }
 
+  type ParamsProjectDetailsApplicationVolunteer =
+    AppStackParamList['ProjectDetailsApplicationVolunteerScreen'];
+
+  function toProjectDetailsApplicationVolunteer(
+    params: ParamsProjectDetailsApplicationVolunteer,
+  ): void {
+    navigation.navigate('ProjectDetailsApplicationVolunteerScreen', params);
+  }
+
   function toCreateApplicationScreen(
-    projectParam: ViewVolunteerProjects,
+    projectParam: AppStackParamList['CreateApplicationScreen'],
   ): void {
     navigation.navigate('CreateApplicationScreen', projectParam);
   }
-  // function toPostDetails(params: Params): void {
-  //   navigation.push('PostCommentScreen', {...params, showPost: true});
-  // }
 
   const navigate = {
-    // toProfile,
     toProjectDetails,
     toCreateApplicationScreen,
-    // toPostDetails,
+    toProjectDetailsApplicationVolunteer,
   };
 
   return navigate;

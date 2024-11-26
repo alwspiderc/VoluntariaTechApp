@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {StyleProp, ViewStyle} from 'react-native';
 
 import {useOngProjectCreate, useUserOngGetById} from '@domain';
@@ -29,7 +29,7 @@ export function CreateProjectScreen({
     },
   });
 
-  const {control, formState, handleSubmit, reset} =
+  const {control, formState, handleSubmit, reset, setValue} =
     useForm<CreateProjectSchema>({
       resolver: zodResolver(createProjectSchema),
       defaultValues: {
@@ -45,8 +45,13 @@ export function CreateProjectScreen({
 
   const {isValid} = formState;
 
+  useEffect(() => {
+    if (ongId) {
+      setValue('ongId', ongId);
+    }
+  }, [ongId, setValue]);
+
   function submitForm(project: CreateProjectSchema) {
-    console.log('project', project);
     createOngProject(project);
   }
 

@@ -1,13 +1,13 @@
 import {MutationOptions} from '@infra';
 import {useMutation} from '@tanstack/react-query';
 
+import {volunteerApplicationService} from '../volunteerApplicationService';
 import {CreateApplicationParams} from '../volunteerApplicationTypes';
-import {volunteerProjectService} from '../volunteerProjectService';
 
 export function useCreateApplicationVolunteer(options?: MutationOptions<void>) {
   const mutation = useMutation<void, Error, CreateApplicationParams>({
     mutationFn: data =>
-      volunteerProjectService.createApplication({
+      volunteerApplicationService.createApplication({
         voluntaryId: data.voluntaryId,
         projectId: data.projectId,
         availability: data.availability,

@@ -1,6 +1,8 @@
 import React from 'react';
 
 import {
+  ApplicationOng,
+  ApplicationVolunteer,
   UserOng,
   UserVolunteer,
   ViewOngProjects,
@@ -14,6 +16,7 @@ import {
   EditProfileScreen,
   EditProjectScreen,
   ProfileDetailsScreen,
+  ProjectDetailsApplicationVolunteerScreen,
   ProjectDetailsScreen,
   SettingsScreen,
 } from '@screens';
@@ -29,7 +32,13 @@ export type AppStackParamList = {
   AppTabNavigatorVolunteer: NavigatorScreenParams<AppTabBottomTabParamListVolunteer>;
 
   ProjectDetailsScreen: ViewVolunteerProjects | ViewOngProjects;
-  CreateApplicationScreen: ViewVolunteerProjects;
+  ProjectDetailsApplicationVolunteerScreen:
+    | ApplicationVolunteer
+    | ApplicationOng;
+  CreateApplicationScreen:
+    | ViewVolunteerProjects
+    | ApplicationVolunteer
+    | ApplicationOng;
   SettingsScreen: undefined;
   EditProfileScreen: {
     user: UserOng | UserVolunteer | undefined;
@@ -62,6 +71,10 @@ export function AppStack() {
       <Stack.Screen
         name="ProjectDetailsScreen"
         component={ProjectDetailsScreen}
+      />
+      <Stack.Screen
+        name="ProjectDetailsApplicationVolunteerScreen"
+        component={ProjectDetailsApplicationVolunteerScreen}
       />
       <Stack.Screen
         name="CreateApplicationScreen"

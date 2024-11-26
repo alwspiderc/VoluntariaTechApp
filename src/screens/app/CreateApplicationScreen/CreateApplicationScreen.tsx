@@ -1,6 +1,6 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 
-import {useCreateApplicationVolunteer} from '@domain';
+import {useCreateApplicationVolunteer, useUserVolunteerGetById} from '@domain';
 import {StatusApplicationEnum} from '@enums';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useAuthCredentials, useToastService} from '@services';
@@ -19,19 +19,28 @@ export function CreateApplicationScreen({
   navigation,
 }: AppScreenProps<'CreateApplicationScreen'>) {
   const {id} = useAuthCredentials();
+  const {user} = useUserVolunteerGetById(id);
   const {id: projectId} = route.params;
   const {showToast} = useToastService();
-  const {control, formState, handleSubmit} = useForm<CreateApplicationSchema>({
-    resolver: zodResolver(createApplicationSchema),
-    defaultValues: {
-      voluntaryId: id,
-      projectId: projectId,
-      availability: '',
-      description: '',
-      status: StatusApplicationEnum.WAITING,
-    },
-    mode: 'onChange',
-  });
+
+  const {control, formState, handleSubmit, setValue} =
+    useForm<CreateApplicationSchema>({
+      resolver: zodResolver(createApplicationSchema),
+      defaultValues: {
+        voluntaryId: '',
+        projectId: projectId,
+        availability: '',
+        description: '',
+        status: StatusApplicationEnum.WAITING,
+      },
+      mode: 'onChange',
+    });
+
+  useEffect(() => {
+    if (user?.id) {
+      setValue('voluntaryId', user.id);
+    }
+  }, [user, setValue]);
 
   const {createApplication} = useCreateApplicationVolunteer({
     onSuccess: () => {

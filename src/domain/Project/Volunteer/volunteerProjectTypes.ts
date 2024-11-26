@@ -32,7 +32,7 @@ export interface ViewVolunteerProjectsAPI {
 }
 
 export interface ViewVolunteers {
-  id: number;
+  id: string;
   name: string;
   imageURL: string;
   status: string;
@@ -42,7 +42,7 @@ export interface ViewVolunteers {
 }
 
 export interface ViewVolunteersAPI {
-  id: number;
+  id: string;
   name: string;
   imageURL: string;
   status: string;

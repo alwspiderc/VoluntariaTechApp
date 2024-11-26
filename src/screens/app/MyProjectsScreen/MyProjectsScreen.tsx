@@ -1,34 +1,48 @@
 import React from 'react';
-import {StyleProp, ViewStyle} from 'react-native';
+import {FlatList, ListRenderItemInfo, StyleProp, ViewStyle} from 'react-native';
 
-// import {ViewVolunteerProjects} from '@domain';
+import {
+  ApplicationVolunteer,
+  ApplicationOng,
+  useUserVolunteerGetById,
+  useVolunteerApplicationProject,
+} from '@domain';
+import {useAuthCredentials} from '@services';
 
-import {Screen} from '@components';
+import {Box, Header, ProjectItem, Screen} from '@components';
 
-// import {HomeEmpty} from './components/HomeEmpty';
-// import {HomeHeader} from './components/HomeHeader';
+import {HomeEmpty} from '../HomeScreen/components/HomeEmpty';
 
 export function MyProjectsScreen() {
-  // function renderItem({item}: ListRenderItemInfo<ViewVolunteerProjects>) {
-  //   return <ProjectItem project={item} />;
-  // }
+  function renderItem({
+    item,
+  }: ListRenderItemInfo<ApplicationVolunteer | ApplicationOng>) {
+    return <ProjectItem application={item} isMyproject={true} />;
+  }
+
+  const {id} = useAuthCredentials();
+
+  const {volunteerId} = useUserVolunteerGetById(id);
+
+  const {volunteerApplicationList} = useVolunteerApplicationProject(
+    volunteerId ?? '',
+  );
 
   return (
     <Screen style={$screen}>
-      <></>
-      {/* <FlatList
-        data={projects}
+      <FlatList
+        data={volunteerApplicationList}
         renderItem={renderItem}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={item => item.id}
         ListHeaderComponent={
           <Box marginHorizontal="s24">
             <Header />
           </Box>
         }
-        // ListEmptyComponent={
-        //   <HomeEmpty loading={false} error={null} refetch={() => {}} />
-        // }
-      /> */}
+        ListEmptyComponent={
+          <HomeEmpty loading={false} error={null} refetch={() => {}} />
+        }
+      />
     </Screen>
   );
 }

@@ -12,8 +12,10 @@ import {EditProjectSchema, editProjectSchema} from './EditProjectSchema';
 
 export function EditProjectScreen({
   route,
+  navigation,
 }: {
   route: {params: AppStackParamList['EditProjectScreen']};
+  navigation: any;
 }) {
   const projectParam = route.params;
   const {showToast} = useToastService();
@@ -34,6 +36,7 @@ export function EditProjectScreen({
   const {updateProject} = useOngProjectUpdate({
     onSuccess: () => {
       showToast({message: 'Projeto criado com sucesso', type: 'success'});
+      navigation.navigate('HomeScreen');
     },
     onError: () => {
       showToast({message: 'Erro ao criar projeto', type: 'error'});

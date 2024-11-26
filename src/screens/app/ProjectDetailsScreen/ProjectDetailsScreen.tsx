@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {
   FlatList,
   Linking,
@@ -7,68 +7,75 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import {ViewOngProjects, ViewVolunteerProjects} from '@domain';
 import {
-  // StatusApplicationEnum,
-  UserTypeEnum,
-} from '@enums';
+  ApplicationVolunteer,
+  ApplicationOng,
+  useOngApplicationProjectList,
+} from '@domain';
+import {StatusApplicationEnum, UserTypeEnum} from '@enums';
 import {useNavigation} from '@react-navigation/native';
 import {useAuthCredentials} from '@services';
 
 import {
   Box,
   Button,
-  // Icon,
-  // Image,
+  Icon,
+  Image,
   PressableBox,
   Screen,
   Text,
 } from '@components';
 import {useAppNavigation, useAppSafeArea} from '@hooks';
-// import {$shadowProps} from '@theme';
+import {AppStackParamList} from '@routes';
+import {$shadowProps} from '@theme';
 
-// const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
-//   APROVADA: 'success',
-//   RECUSADA: 'error',
-//   AGUARDANDO: 'carrotSecondary',
-// };
+const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
+  APROVADA: 'success',
+  RECUSADA: 'error',
+  AGUARDANDO: 'carrotSecondary',
+};
 
 export function ProjectDetailsScreen({
   route,
 }: {
-  route: {params: ViewVolunteerProjects | ViewOngProjects};
+  route: {params: AppStackParamList['ProjectDetailsScreen']};
 }) {
+  const navigate = useAppNavigation();
   const navigation = useNavigation();
   const {top} = useAppSafeArea();
   const {authCredentials} = useAuthCredentials();
-  const navigate = useAppNavigation();
   const projectParam = route.params;
 
-  // const status = 'status' in route.params ? route.params.status : undefined;
+  function navigateToEditProjectScreen() {
+    navigation.navigate('EditProjectScreen', projectParam);
+  }
+
+  function navigateToProfileDetailsScreen(
+    application: ApplicationVolunteer | ApplicationOng,
+  ) {
+    navigation.navigate('ProfileDetailsScreen', {
+      name: application?.voluntaryId.name,
+      imageURL: application?.voluntaryId.linkImg,
+      skills: application?.voluntaryId.skills,
+      availability: application?.availability,
+      reason: application?.description,
+    });
+  }
+
+  const {ongApplicationProjectList, refetch} = useOngApplicationProjectList(
+    projectParam.id,
+  );
+
+  useEffect(() => {
+    refetch();
+  }, [projectParam, refetch]);
+
+  function handleGoLinkCommunity() {
+    Linking.openURL(projectParam.communityLink);
+  }
 
   function navigateToCreateApplicationScreen() {
     navigate.toCreateApplicationScreen(projectParam);
-  }
-  function navigateToEditProjectScreen() {
-    // TODO: navigate to edit project screen
-    // navigate.toEditProjectScreen();
-    navigation.navigate('EditProjectScreen', projectParam);
-  }
-  function navigateToProfileDetailsScreen(member: ViewVolunteerProjects) {
-    member;
-    // navigation.navigate('ProfileDetailsScreen', {
-    //   name: member.name,
-    //   imageURL: member.imageURL,
-    //   skills: member.skills,
-    //   availability: 'Segunda pela manhã',
-    //   reason:
-    //     'Desejo fazer parte do projeto porque me identifico com o tema e porque quero melhorar minhas habilidades na praticando.',
-    // });
-    // TODO: navigate to details profile screen
-    // navigate.toDetailsProfileScreen();
-  }
-  function handleGoLinkCommunity() {
-    Linking.openURL(projectParam.communityLink);
   }
 
   const $screen: StyleProp<ViewStyle> = {
@@ -78,12 +85,14 @@ export function ProjectDetailsScreen({
     flex: 1,
   };
 
-  function renderItem({item}: ListRenderItemInfo<ViewVolunteerProjects>) {
+  function renderItem({
+    item,
+  }: ListRenderItemInfo<ApplicationVolunteer | ApplicationOng>) {
     return (
       <Box>
         {authCredentials?.userType === UserTypeEnum.ONG && (
           <PressableBox onPress={() => navigateToProfileDetailsScreen(item)}>
-            {/* <Box
+            <Box
               flexDirection="row"
               justifyContent="space-between"
               style={$shadowProps}
@@ -91,18 +100,18 @@ export function ProjectDetailsScreen({
               marginBottom="s16"
               paddingVertical="s10"
               paddingHorizontal="s24">
-              <Image imageURL={item.imageURL} />
+              <Image imageURL={item.voluntaryId?.linkImg} />
               <Box flex={1} ml="s10" mt="s10">
                 <Box>
                   <Text bold preset="paragraphSmall">
-                    {item.name}
+                    {item.voluntaryId?.name}
                   </Text>
                   <Box flexDirection="row">
                     <Text bold preset="paragraphSmall">
-                      Cargo:{' '}
+                      Habilidades:{' '}
                     </Text>
                     <Text color="primary" preset="paragraphSmall">
-                      {item.skills}
+                      {item?.voluntaryId?.skills}
                     </Text>
                   </Box>
                   <Text
@@ -132,7 +141,7 @@ export function ProjectDetailsScreen({
               <Box justifyContent="center">
                 <Icon name="chevronRight" />
               </Box>
-            </Box> */}
+            </Box>
           </PressableBox>
         )}
       </Box>
@@ -142,9 +151,9 @@ export function ProjectDetailsScreen({
   return (
     <Screen canGoBack style={$screen} leftCanGoBack>
       <FlatList
-        data={[]}
+        data={ongApplicationProjectList}
         renderItem={renderItem}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={item => item.id}
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         ListHeaderComponent={
@@ -157,40 +166,14 @@ export function ProjectDetailsScreen({
                 {projectParam.description}
               </Text>
             </Box>
-
             {authCredentials?.userType === UserTypeEnum.VOLUNTARY && (
-              <>
-                {/* <>
-                  {status === StatusApplicationEnum.APPROVED && (
-                    <Box pb="s40" paddingHorizontal="s24">
-                      <Button
-                        title="Link da comunidade"
-                        preset="outline"
-                        onPress={handleGoLinkCommunity}
-                      />
-                    </Box>
-                  )}
-
-                  <Box
-                    width={'100%'}
-                    height={70}
-                    bg={colorStatus[status]}
-                    justifyContent="center"
-                    alignItems="center"
-                    mt={
-                      status === StatusApplicationEnum.APPROVED ? 's0' : 's60'
-                    }>
-                    <Text preset="headingMedium">{status}</Text>
-                  </Box>
-                </> */}
-                <Box pb="s40" marginHorizontal="s24">
-                  <Button
-                    title="Me candidatar"
-                    preset="outline"
-                    onPress={navigateToCreateApplicationScreen}
-                  />
-                </Box>
-              </>
+              <Box pb="s40" marginHorizontal="s24" marginTop="s24">
+                <Button
+                  title="Me candidatar"
+                  preset="outline"
+                  onPress={navigateToCreateApplicationScreen}
+                />
+              </Box>
             )}
 
             {authCredentials?.userType === UserTypeEnum.ONG && (
@@ -207,9 +190,13 @@ export function ProjectDetailsScreen({
                     onPress={handleGoLinkCommunity}
                   />
                 </Box>
-                <Text preset="headingMedium" mb="s16">
-                  Candidatos
-                </Text>
+
+                {ongApplicationProjectList &&
+                  ongApplicationProjectList.length > 0 && (
+                    <Text preset="headingMedium" mb="s16">
+                      Candidatos
+                    </Text>
+                  )}
               </Box>
             )}
           </Box>

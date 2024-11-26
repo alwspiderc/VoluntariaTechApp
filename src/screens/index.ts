@@ -14,4 +14,5 @@ export * from './app/EditProjectScreen/EditProjectScreen';
 export * from './app/ProfileDetailsScreen/ProfileDetailsScreen';
 
 export * from './app/ProjectDetailsScreen/ProjectDetailsScreen';
+export * from './app/ProjectDetailsApplicationVolunteerScreen/ProjectDetailsApplicationVolunteerScreen';
 export * from './app/CreateApplicationScreen/CreateApplicationScreen';

@@ -1,7 +1,7 @@
 import {User, UserAPI} from '../userTypes';
 
 export interface UserVolunteer {
-  id: number; // 6735d0e39f8dab0002f9832a;
+  id: string; // 6735d0e39f8dab0002f9832a;
   name: string; // 'Ester';
   cpf: string; // '958.894.090-77';
   skills: string; // 'React Native';
@@ -14,7 +14,7 @@ export interface UserVolunteer {
 }
 
 export interface UserVolunteerAPI {
-  _id: number; // 6735d0e39f8dab0002f9832a;
+  _id: string; // 6735d0e39f8dab0002f9832a;
   name: string; // 'Ester';
   cpf: string; // '958.894.090-77';
   skills: string; // 'React Native';

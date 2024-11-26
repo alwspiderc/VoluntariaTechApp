@@ -1,5 +1,3 @@
-// TODO: DELETE THIS FILE
-
 import {ViewVolunteers, ViewVolunteersAPI} from '../Volunteer';
 
 export interface ViewOngProjects {
