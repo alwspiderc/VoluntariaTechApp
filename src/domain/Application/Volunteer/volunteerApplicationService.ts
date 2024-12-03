@@ -5,10 +5,8 @@ import {
   CreateApplicationParams,
 } from './volunteerApplicationTypes';
 
-async function getList(voluntaryId: string): Promise<ApplicationVolunteer[]> {
-  const volunteerApplicationAPI = await volunteerApplicationApi.getList(
-    voluntaryId,
-  );
+async function getList(): Promise<ApplicationVolunteer[]> {
+  const volunteerApplicationAPI = await volunteerApplicationApi.getList();
   return volunteerApplicationAPI.map(
     volunteerApplicationAdapter.toVolunteerApplication,
   );

@@ -1,8 +1,9 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   FlatList,
   Linking,
   ListRenderItemInfo,
+  RefreshControl,
   StyleProp,
   ViewStyle,
 } from 'react-native';
@@ -11,6 +12,7 @@ import {
   ApplicationVolunteer,
   ApplicationOng,
   useOngApplicationProjectList,
+  useOngApplicationProjectUpdateStatus,
 } from '@domain';
 import {StatusApplicationEnum, UserTypeEnum} from '@enums';
 import {useNavigation} from '@react-navigation/native';
@@ -30,8 +32,8 @@ import {AppStackParamList} from '@routes';
 import {$shadowProps} from '@theme';
 
 const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
-  APROVADA: 'success',
-  RECUSADA: 'error',
+  APROVADO: 'success',
+  RECUSADO: 'error',
   AGUARDANDO: 'carrotSecondary',
 };
 
@@ -40,10 +42,15 @@ export function ProjectDetailsScreen({
 }: {
   route: {params: AppStackParamList['ProjectDetailsScreen']};
 }) {
+  const [refreshing, setRefreshing] = useState(false);
+
   const navigate = useAppNavigation();
   const navigation = useNavigation();
   const {top} = useAppSafeArea();
   const {authCredentials} = useAuthCredentials();
+  const {updateApplicationStatus} = useOngApplicationProjectUpdateStatus({
+    onSuccess: () => refetch(),
+  });
   const projectParam = route.params;
 
   function navigateToEditProjectScreen() {
@@ -62,9 +69,8 @@ export function ProjectDetailsScreen({
     });
   }
 
-  const {ongApplicationProjectList, refetch} = useOngApplicationProjectList(
-    projectParam.id,
-  );
+  const {ongApplicationProjectList, refetch, isLoading} =
+    useOngApplicationProjectList(projectParam.id);
 
   useEffect(() => {
     refetch();
@@ -84,10 +90,22 @@ export function ProjectDetailsScreen({
     paddingHorizontal: 0,
     flex: 1,
   };
+  function onRefresh() {
+    setRefreshing(true);
+    refetch();
+    setRefreshing(false);
+  }
 
   function renderItem({
     item,
   }: ListRenderItemInfo<ApplicationVolunteer | ApplicationOng>) {
+    async function handleAcceptApplication() {
+      updateApplicationStatus(item.id, StatusApplicationEnum.APPROVED);
+    }
+    async function handleRefusedApplication() {
+      updateApplicationStatus(item.id, StatusApplicationEnum.REFUSED);
+    }
+
     return (
       <Box>
         {authCredentials?.userType === UserTypeEnum.ONG && (
@@ -126,14 +144,16 @@ export function ProjectDetailsScreen({
                     <Button
                       title="Aceitar"
                       backgroundColor="greenSuccess"
-                      // onPress={navigateToEditProjectScreen}
+                      onPress={handleAcceptApplication}
                       height={25}
+                      loading={isLoading}
                     />
                     <Button
                       title="Recusar"
                       backgroundColor="redError"
-                      // onPress={navigateToEditProjectScreen}
+                      onPress={handleRefusedApplication}
                       height={25}
+                      loading={isLoading}
                     />
                   </Box>
                 )}
@@ -179,11 +199,13 @@ export function ProjectDetailsScreen({
             {authCredentials?.userType === UserTypeEnum.ONG && (
               <Box paddingHorizontal="s24">
                 <Box pb="s40">
-                  <Button
-                    title="Editar Projeto"
-                    onPress={navigateToEditProjectScreen}
-                    mb="s16"
-                  />
+                  {ongApplicationProjectList?.length === 0 && (
+                    <Button
+                      title="Editar Projeto"
+                      onPress={navigateToEditProjectScreen}
+                      mb="s16"
+                    />
+                  )}
                   <Button
                     title="Link da comunidade"
                     preset="outline"
@@ -200,6 +222,10 @@ export function ProjectDetailsScreen({
               </Box>
             )}
           </Box>
+        }
+        refreshing={refreshing}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
       />
     </Screen>

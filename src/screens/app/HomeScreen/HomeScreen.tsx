@@ -29,38 +29,42 @@ export function HomeScreen() {
 
   const {
     volunteerProjectList,
+    isError: isErrorVolunteerProjectList,
     isLoading: loadingVolunteerProjectList,
-    refetch,
+    refetch: refetchVolunteerProjectList,
   } = useVolunteerProjectList();
 
   const {
     ongProjectList,
+    isError: isErrorOngProjectList,
     isLoading: loadingOngProjectList,
     refetch: refetchOngProjectList,
   } = useOngProjectList(ongId ?? '');
 
+  function searchProject(text: string) {
+    setSearch(text);
+  }
+  const filteredVolunteerProjectList = volunteerProjectList?.filter(project =>
+    project.name.toLowerCase().includes(search.toLowerCase()),
+  );
+
   function onRefresh() {
     setRefreshing(true);
-    refetch();
     refetchOngProjectList();
+    refetchVolunteerProjectList();
     setRefreshing(false);
   }
 
   function renderItem({item}: ListRenderItemInfo<ViewVolunteerProjects>) {
-    return (
-      <ProjectItem
-        project={item}
-        isStatus={authCredentials?.userType === UserTypeEnum.ONG}
-      />
-    );
+    return <ProjectItem project={item} />;
   }
   return (
     <Screen style={$screen}>
       <FlatList
         data={
-          authCredentials?.userType === UserTypeEnum.VOLUNTARY
-            ? volunteerProjectList
-            : ongProjectList
+          authCredentials?.userType === UserTypeEnum.ONG
+            ? ongProjectList
+            : filteredVolunteerProjectList
         }
         renderItem={renderItem}
         keyExtractor={item => item.id}
@@ -78,7 +82,7 @@ export function HomeScreen() {
               <TextInput
                 placeholder="Digite sua busca"
                 value={search}
-                onChangeText={setSearch}
+                onChangeText={searchProject}
                 LeftComponent={<Icon color="gray3" name="search" />}
               />
             )}
@@ -87,9 +91,11 @@ export function HomeScreen() {
         ListEmptyComponent={
           <HomeEmpty
             loading={loadingVolunteerProjectList || loadingOngProjectList}
-            error={null}
+            error={isErrorVolunteerProjectList || isErrorOngProjectList}
             refetch={() => {
-              refetch();
+              authCredentials?.userType === UserTypeEnum.ONG
+                ? refetchOngProjectList()
+                : refetchVolunteerProjectList();
             }}
           />
         }

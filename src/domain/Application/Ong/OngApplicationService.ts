@@ -8,6 +8,14 @@ async function getList(projectId: string): Promise<ApplicationOng[]> {
   return volunteerApplicationAPI.map(OngApplicationAdapter.toOngApplication);
 }
 
+async function updateApplicationStatus(
+  applicationId: string,
+  status: string,
+): Promise<void> {
+  await OngApplicationApi.updateApplicationStatus(applicationId, status);
+}
+
 export const OngApplicationService = {
   getList,
+  updateApplicationStatus,
 };

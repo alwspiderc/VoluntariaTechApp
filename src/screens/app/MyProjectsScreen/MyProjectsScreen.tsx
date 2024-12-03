@@ -1,32 +1,37 @@
-import React from 'react';
-import {FlatList, ListRenderItemInfo, StyleProp, ViewStyle} from 'react-native';
-
+import React, {useState} from 'react';
 import {
-  ApplicationVolunteer,
-  ApplicationOng,
-  useUserVolunteerGetById,
-  useVolunteerApplicationProject,
-} from '@domain';
-import {useAuthCredentials} from '@services';
+  FlatList,
+  ListRenderItemInfo,
+  RefreshControl,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
+
+import {ApplicationVolunteer, useVolunteerApplicationProject} from '@domain';
 
 import {Box, Header, ProjectItem, Screen} from '@components';
 
 import {HomeEmpty} from '../HomeScreen/components/HomeEmpty';
 
 export function MyProjectsScreen() {
-  function renderItem({
-    item,
-  }: ListRenderItemInfo<ApplicationVolunteer | ApplicationOng>) {
-    return <ProjectItem application={item} isMyproject={true} />;
+  const [refreshing, setRefreshing] = useState(false);
+
+  const {
+    data: volunteerApplicationList,
+    isLoading,
+    isError,
+    refetch,
+  } = useVolunteerApplicationProject();
+
+  function onRefresh() {
+    setRefreshing(true);
+    refetch();
+    setRefreshing(false);
   }
 
-  const {id} = useAuthCredentials();
-
-  const {volunteerId} = useUserVolunteerGetById(id);
-
-  const {volunteerApplicationList} = useVolunteerApplicationProject(
-    volunteerId ?? '',
-  );
+  function renderItem({item}: ListRenderItemInfo<ApplicationVolunteer>) {
+    return <ProjectItem application={item} isMyProject={true} />;
+  }
 
   return (
     <Screen style={$screen}>
@@ -34,13 +39,22 @@ export function MyProjectsScreen() {
         data={volunteerApplicationList}
         renderItem={renderItem}
         keyExtractor={item => item.id}
+        showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <Box marginHorizontal="s24">
             <Header />
           </Box>
         }
         ListEmptyComponent={
-          <HomeEmpty loading={false} error={null} refetch={() => {}} />
+          <HomeEmpty
+            loading={isLoading}
+            error={isError}
+            refetch={() => refetch()}
+          />
+        }
+        refreshing={refreshing}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
       />
     </Screen>

@@ -12,6 +12,15 @@ async function getList(projectId: string): Promise<ApplicationOngAPI[]> {
   return response.data;
 }
 
+async function updateApplicationStatus(
+  applicationId: string,
+  status: string,
+): Promise<void> {
+  const url = `${APPLICATION_PATH}/${applicationId}`;
+  await api.patch(url, {status});
+}
+
 export const OngApplicationApi = {
   getList,
+  updateApplicationStatus,
 };

@@ -8,8 +8,8 @@ import {useAppNavigation, useAppSafeArea} from '@hooks';
 import {AppStackParamList} from '@routes';
 
 const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
-  APROVADA: 'success',
-  RECUSADA: 'error',
+  APROVADO: 'success',
+  RECUSADO: 'error',
   AGUARDANDO: 'carrotSecondary',
 };
 
@@ -66,7 +66,7 @@ export function ProjectDetailsApplicationVolunteerScreen({
         <Box
           width={'100%'}
           height={70}
-          bg={colorStatus[status || 'AGUARDANDO']}
+          bg={colorStatus[status || StatusApplicationEnum.WAITING]}
           justifyContent="center"
           alignItems="center"
           mt={status === StatusApplicationEnum.APPROVED ? 's0' : 's60'}>

@@ -17,21 +17,21 @@ import {Image} from '../Image/Image';
 import {ProjectDetailsItem} from './components/ProjectDetailsItem';
 
 const colorStatus: {[key: string]: 'success' | 'error' | 'carrotSecondary'} = {
-  APROVADA: 'success',
-  RECUSADA: 'error',
+  APROVADO: 'success',
+  RECUSADO: 'error',
   AGUARDANDO: 'carrotSecondary',
 };
 interface Props {
   project?: ViewVolunteerProjects | ViewOngProjects;
   application?: ApplicationVolunteer | ApplicationOng;
   isStatus?: boolean;
-  isMyproject?: boolean;
+  isMyProject?: boolean;
 }
 export function ProjectItem({
   project = {} as ViewVolunteerProjects | ViewOngProjects,
   application = {} as ApplicationVolunteer | ApplicationOng,
   isStatus = false,
-  isMyproject = false,
+  isMyProject = false,
 }: Props) {
   const navigate = useAppNavigation();
 
@@ -46,7 +46,7 @@ export function ProjectItem({
   return (
     <PressableBox
       onPress={
-        isMyproject
+        isMyProject
           ? navigateProjectDetailsApplicationVolunteerScreen
           : navigateToProjectDetailsScreen
       }
@@ -70,7 +70,9 @@ export function ProjectItem({
       <ProjectDetailsItem application={application} project={project} />
       <Box
         backgroundColor={
-          project && isStatus ? colorStatus[project.status] : undefined
+          isStatus
+            ? colorStatus[project.status]
+            : colorStatus[application.status]
         }
         width={7}
       />

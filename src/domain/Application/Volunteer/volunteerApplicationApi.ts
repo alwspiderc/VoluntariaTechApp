@@ -7,13 +7,8 @@ import {
 
 const APPLICATION_PATH = 'application';
 
-async function getList(
-  voluntaryId: string,
-): Promise<ApplicationVolunteerAPI[]> {
-  const url = `${APPLICATION_PATH}${
-    voluntaryId ? '?voluntaryId=' + voluntaryId : ''
-  }`;
-  const response = await api.get<ApplicationVolunteerAPI[]>(url);
+async function getList(): Promise<ApplicationVolunteerAPI[]> {
+  const response = await api.get<ApplicationVolunteerAPI[]>(APPLICATION_PATH);
   return response.data;
 }
 

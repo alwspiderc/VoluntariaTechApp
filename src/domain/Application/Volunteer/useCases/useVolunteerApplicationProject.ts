@@ -1,16 +1,20 @@
+import {useAuthCredentials} from '@services';
 import {useQuery} from '@tanstack/react-query';
 
 import {volunteerApplicationService} from '../volunteerApplicationService';
 
-export function useVolunteerApplicationProject(voluntaryId: string) {
+export function useVolunteerApplicationProject() {
+  const {id} = useAuthCredentials();
+
   const {data, isLoading, isError, refetch, isFetching} = useQuery({
     queryKey: ['volunteerApplicationList'],
-    queryFn: () => volunteerApplicationService.getList(voluntaryId),
-    staleTime: 1000 * 30,
+    queryFn: () => volunteerApplicationService.getList(),
   });
 
+  const list = data?.filter(item => item?.voluntaryId?.userId === id);
+
   return {
-    volunteerApplicationList: data,
+    data: list,
     isLoading,
     isFetching,
     isError,
