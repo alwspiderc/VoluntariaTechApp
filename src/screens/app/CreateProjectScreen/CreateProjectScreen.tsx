@@ -53,12 +53,9 @@ export function CreateProjectScreen({
   }, [ongId, setValue]);
 
   function submitForm(project: CreateProjectSchema) {
-    console.log(project.deliveryDate);
-    console.log(formatDate(project.deliveryDate));
     project.deliveryDate = formatDate(
       project.deliveryDate,
     ) as unknown as string;
-    console.log(project);
     createOngProject(project);
   }
 
