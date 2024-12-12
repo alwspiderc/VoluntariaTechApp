@@ -4,6 +4,7 @@ import {StyleProp, ViewStyle} from 'react-native';
 import {useOngProjectCreate, useUserOngGetById} from '@domain';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useAuthCredentials, useToastService} from '@services';
+import {formatDate} from '@utils';
 import {useForm} from 'react-hook-form';
 
 import {Box, Button, FormTextInput, Header, Screen, Text} from '@components';
@@ -52,6 +53,12 @@ export function CreateProjectScreen({
   }, [ongId, setValue]);
 
   function submitForm(project: CreateProjectSchema) {
+    console.log(project.deliveryDate);
+    console.log(formatDate(project.deliveryDate));
+    project.deliveryDate = formatDate(
+      project.deliveryDate,
+    ) as unknown as string;
+    console.log(project);
     createOngProject(project);
   }
 
@@ -103,6 +110,7 @@ export function CreateProjectScreen({
           label="Data de entrega"
           placeholder="Informe a data de entrega"
           boxProps={{mb: 's20'}}
+          formatText={true}
         />
         <Button
           disabled={!isValid}
