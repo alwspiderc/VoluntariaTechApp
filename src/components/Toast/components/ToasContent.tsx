@@ -15,7 +15,7 @@ interface Props {
   toast: Toast;
 }
 export function ToasContent({toast}: Props) {
-  const position: ToastPosition = toast?.position || 'top';
+  const position: ToastPosition = toast?.position || 'bottom';
   const type: ToastType = toast?.type || 'success';
 
   return (
