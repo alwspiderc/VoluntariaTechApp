@@ -27,11 +27,11 @@ export const volunteerSignUpSchema = z
     userType: z.enum([UserTypeEnum.VOLUNTARY]),
     password: z
       .string()
-      .min(6, 'Senha deve ter no mínimo 8 caracteres')
+      .min(6, 'Senha deve ter no mínimo 6 caracteres')
       .max(20, 'Senha deve ter no máximo 20 caracteres'),
     passwordConfirmation: z
       .string()
-      .min(6, 'Senha deve ter no mínimo 8 caracteres')
+      .min(6, 'Senha deve ter no mínimo 6 caracteres')
       .max(20, 'Senha deve ter no máximo 20 caracteres'),
   })
   .refine(data => data.password === data.passwordConfirmation, {

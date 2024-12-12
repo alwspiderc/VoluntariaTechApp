@@ -1,15 +1,23 @@
 import React from 'react';
 
+import {maskDate} from '@utils';
 import {Controller, UseControllerProps, FieldValues} from 'react-hook-form';
 
 import {TextInput, TextInputProps} from '@components';
+
+interface FormTextInputProps<FormType extends FieldValues>
+  extends Omit<TextInputProps, 'defaultValue'>,
+    UseControllerProps<FormType> {
+  formatText?: boolean;
+}
 
 export function FormTextInput<FormType extends FieldValues>({
   control,
   name,
   rules,
+  formatText = false,
   ...textInputProps
-}: TextInputProps & UseControllerProps<FormType>) {
+}: FormTextInputProps<FormType>) {
   return (
     <Controller
       control={control}
@@ -19,7 +27,9 @@ export function FormTextInput<FormType extends FieldValues>({
         <TextInput
           errorMessage={fieldState.error?.message}
           value={field.value}
-          onChangeText={field.onChange}
+          onChangeText={text =>
+            field.onChange(formatText ? maskDate(text) : text)
+          }
           {...textInputProps}
         />
       )}
